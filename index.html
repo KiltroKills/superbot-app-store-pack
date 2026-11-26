@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>superbot.gg App Store asset pack</title>
+<link rel="icon" href="web/icon.png">
+<style>
+  :root {
+    --bg: #07060b;
+    --surface: #121019;
+    --line: rgba(242, 240, 234, .12);
+    --text: #f2f0ea;
+    --muted: #9b978e;
+    --accent: #2b6bff;
+    --r: 16px;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: dark; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  /* top bar */
+  .bar { display: flex; align-items: center; gap: 16px; padding: 20px 0; }
+  .bar img { width: 36px; height: 36px; border-radius: 9px; }
+  .bar .t { font-weight: 600; }
+  .bar .s { color: var(--muted); font-size: 14px; }
+  .bar .grow { flex: 1; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 9999px;
+    font: 600 15px/1 inherit; text-decoration: none; border: 1px solid var(--line); color: var(--text); background: transparent;
+    cursor: pointer; transition: background-color .15s ease; white-space: nowrap; }
+  .btn:hover { background: rgba(242, 240, 234, .06); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #1f5ae6; }
+  .btn small { font: 500 13px var(--mono); opacity: .75; }
+
+  /* store preview */
+  .preview { padding: 8px 0 72px; }
+  .hdr { position: relative; aspect-ratio: 3840 / 1646; border-radius: var(--r); overflow: hidden; background: #0f0a1d; container-type: inline-size; }
+  .hdr > img { width: 100%; height: 100%; object-fit: cover; }
+  /* Overlay sized as a share of the header width, measured from the App Store web page (header 2000 px wide):
+     icon 13%, left inset 4%, name 2.6%, subtitle 1.15%, meta 0.9%. So the preview shows the real overlap. */
+  .ov { position: absolute; left: 4cqw; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 1.8cqw; }
+  .ov .icon { width: 13cqw; aspect-ratio: 1; border-radius: 22.5%; flex: none; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.4); }
+  .ov h1 { font: 700 2.6cqw/1.1 -apple-system, "SF Pro Display", system-ui, sans-serif; letter-spacing: -.02em; }
+  .ov .sub { font-weight: 600; font-size: 1.15cqw; margin-top: .3cqw; }
+  .ov .meta { font-size: .9cqw; color: rgba(242,240,234,.8); margin-top: .7cqw; display: flex; flex-wrap: wrap; column-gap: .8cqw; }
+  .ov .get { margin-top: .9cqw; display: inline-block; background: var(--accent); color: #fff; font-weight: 600; font-size: .9cqw;
+    padding: .5cqw 1.3cqw; border-radius: 9999px; }
+  .cap { color: var(--muted); font-size: 14px; margin-top: 12px; max-width: 70ch; }
+
+  .strip { margin-top: 28px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .strip img { border-radius: 12px; width: 100%; height: auto; }
+  .strip img { grid-row: 2; }
+  .search-mark { grid-row: 1; grid-column: 1 / span 3; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+  .search-mark::before, .search-mark::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+
+  /* sections */
+  section.block { border-top: 1px solid var(--line); padding: 56px 0; }
+  section.block h2 { font: 600 28px/1.2 -apple-system, "SF Pro Display", system-ui, sans-serif; letter-spacing: -.015em; }
+  section.block .lede { color: var(--muted); margin-top: 8px; max-width: 70ch; }
+  .spec { font: 14px/1.6 var(--mono); color: var(--muted); margin-top: 16px; }
+  .spec b { color: var(--text); font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 24px; }
+  .two figure img, .two video { border-radius: var(--r); width: 100%; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .tab { min-height: 40px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--line); background: transparent; color: var(--muted);
+    font: 500 14px/1 inherit; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .tab em { font-style: normal; color: var(--accent); margin-left: 6px; }
+  .tab[aria-selected="true"] em { color: var(--accent); }
+
+  .shots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+  .shots figure img { border-radius: 12px; }
+  .shots .n { font: 500 13px var(--mono); color: var(--muted); margin-top: 12px; }
+  .shots .h { font-weight: 600; margin-top: 2px; }
+  .shots .p { color: var(--muted); font-size: 14px; margin-top: 2px; min-height: 42px; }
+  .shots a.dl { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .shots a.dl:hover { text-decoration: underline; }
+
+  .media { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; margin-top: 24px; align-items: start; }
+  .media video { border-radius: var(--r); width: 100%; background: #000; }
+  .audio { background: var(--surface); border-radius: var(--r); padding: 24px; }
+  .audio h3, .media h3 { font-size: 17px; font-weight: 600; }
+  .audio audio { width: 100%; margin-top: 14px; }
+  .audio blockquote { color: var(--muted); margin-top: 14px; max-width: 60ch; }
+
+  .photos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .photos a { text-decoration: none; }
+  .photos img { border-radius: 12px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .photos span { display: block; font-size: 14px; margin-top: 8px; }
+  .photos small { display: block; font: 12px var(--mono); color: var(--muted); }
+
+  .checks { list-style: none; margin-top: 20px; display: grid; gap: 12px; max-width: 80ch; }
+  .checks li { padding-left: 28px; position: relative; }
+  .checks li::before { content: ""; position: absolute; left: 4px; top: .5em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); }
+  .checks li b { font-weight: 600; }
+  .checks li span { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 900px) {
+    .strip, .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .search-mark { grid-column: 1 / -1; }
+    .strip img { grid-row: auto; }
+    .photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .two, .media { grid-template-columns: 1fr; }
+    .ov { max-width: 70%; }
+    .bar .s { display: none; }
+  }
+  @media (max-width: 560px) {
+    .strip, .shots, .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bar small, .search-mark { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <img src="web/icon.png" alt="">
+    <div><div class="t">superbot.gg App Store asset pack</div><div class="s">Product page header, 5 screenshots in 4 sizes, video, audio and photos</div></div>
+    <span class="grow"></span>
+    <a class="btn primary" href="https://github.com/KiltroKills/superbot-app-store-pack/releases/latest/download/superbot-app-store-pack.zip">Download all <small id="zipsize">.zip, 96 MB</small></a>
+  </div>
+
+  <section class="preview" aria-label="Product page preview">
+    <div class="hdr">
+      <img src="web/header.jpg" alt="Product page header: a plain black background, the same soft charcoal gradient as the app icon">
+      <div class="ov" aria-hidden="true">
+        <img class="icon" src="web/icon.png" alt="">
+        <div>
+          <h1>superbot.gg</h1>
+          <div class="sub">automate with your AI agent</div>
+          <div class="meta"><span>Free</span><span>Designed for iPhone</span></div>
+          <span class="get">Get</span>
+        </div>
+      </div>
+    </div>
+    <p class="cap">A preview of the product page. The App Store draws the icon, name, subtitle and button over the header; they are not part of the header image.</p>
+    <div class="strip" id="strip">
+      <div class="search-mark">Shown in search results</div>
+    </div>
+  </section>
+
+  <section class="block" id="header" aria-labelledby="h-header">
+    <h2 id="h-header">Product page header</h2>
+    <p class="lede">The app icon’s black: the same soft charcoal gradient as the icon tile, from #2f2f2f at the top to #161617 at the bottom.</p>
+    <p class="spec"><b>3840 × 1646</b> PNG, 21:9, no transparency. Art safe area <b>1646 × 661</b> at x 1097, y 493.</p>
+    <div class="two">
+      <figure><img src="web/header.jpg" alt="The header image" loading="lazy"><figcaption>The header, as uploaded</figcaption></figure>
+      <figure><img src="web/header-safe.jpg" alt="The header with Apple's art safe area outlined in a pink dashed box" loading="lazy"><figcaption>Check: Apple's art safe area outlined</figcaption></figure>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="header/product-page-header-3840x1646.png" download>Download header PNG <small data-size="header/product-page-header-3840x1646.png"></small></a>
+      <a class="btn" href="header/header-safe-area-check.png" download>Safe area check <small data-size="header/header-safe-area-check.png"></small></a>
+    </div>
+  </section>
+
+  <section class="block" id="screenshots" aria-labelledby="h-shots">
+    <h2 id="h-shots">Screenshots</h2>
+    <p class="lede">Upload in this order: the gradient runs across them, so the set reads as one strip in the store. App Store Connect needs at least one iPhone screenshot at the medium size, 6.3".</p>
+    <div class="tabs" role="tablist" aria-label="Screenshot size" id="tabs"></div>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <section class="block" id="media" aria-labelledby="h-media">
+    <h2 id="h-media">Video and audio</h2>
+    <p class="lede">The real clips behind screenshots 2 and 4.</p>
+    <div class="media">
+      <figure>
+        <video src="video/dance-video.mp4" poster="web/photo-dance-poster.jpg" controls muted loop playsinline preload="metadata"></video>
+        <figcaption>Dance video, 6 s, 1248 × 1664, 24 fps, no audio</figcaption>
+        <div class="actions"><a class="btn" href="video/dance-video.mp4" download>Download MP4 <small data-size="video/dance-video.mp4"></small></a></div>
+      </figure>
+      <div class="audio">
+        <h3>Voice memo, 12 s</h3>
+        <audio src="audio/voice-memo.wav" controls preload="metadata"></audio>
+        <blockquote>“Hey, okay, I’m here. Honestly, I love these little check-ins. So, tell me, what’s been the best part of your day so far? And if it’s been a rough one, that’s fine too. I’m all ears.”</blockquote>
+        <div class="actions">
+          <a class="btn" href="audio/voice-memo.wav" download>Download WAV <small data-size="audio/voice-memo.wav"></small></a>
+          <a class="btn" href="audio/voice-memo-transcript.txt" download>Transcript</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="photos" aria-labelledby="h-photos">
+    <h2 id="h-photos">Photos</h2>
+    <p class="lede">The source photo and every edit used in the screenshots, full size. Everyone shown is AI-generated and an adult.</p>
+    <div class="photos" id="photogrid"></div>
+  </section>
+
+  <section class="block" id="before" aria-labelledby="h-before">
+    <h2 id="h-before">Before you submit</h2>
+    <ul class="checks">
+      <li><b>Sizes.</b> <span>Upload the 6.3" set (1206 × 2622) at least; the 6.9" and 6.5" sets are there if you want exact sizes for every device.</span></li>
+      <li><b>Order.</b> <span>Edit Any Image, Generate Any Video, Give Any Prompt, Create Any Audio, Keep The Privacy. The first three show in search results.</span></li>
+      <li><b>Give Any Prompt.</b> <span>The blurred answer was written for the screenshot; check superbot answers the Area 51 question in the same spirit (App Review 2.3).</span></li>
+      <li><b>Keep The Privacy.</b> <span>A privacy headline is a claim; make sure the App Privacy details in App Store Connect back it up.</span></li>
+      <li><b>No other apps.</b> <span>Never name ChatGPT or another app in screenshots, captions or the header (App Review 2.3.7, 2.3.10).</span></li>
+      <li><b>Header.</b> <span>PNG only, no transparency. Use the Preview tool in App Store Connect to check the crop on iPhone and iPad.</span></li>
+    </ul>
+  </section>
+
+  <footer>Made 26 November 2026. Sources, Apple rule notes and rebuild steps are in <a href="README.md">README.md</a>.</footer>
+</div>
+
+<script>
+  const SHOTS = [
+    { id: 'edit-any-image', h: 'Edit Any Image', p: '“Replace her face with this face”' },
+    { id: 'generate-any-video', h: 'Generate Any Video', p: '“Make a video of a girl dancing”' },
+    { id: 'give-any-prompt', h: 'Give Any Prompt', p: '“What’s really going on at Area 51?”' },
+    { id: 'create-any-audio', h: 'Create Any Audio', p: '“Talk to me a bit”, answered with a voice memo' },
+    { id: 'keep-the-privacy', h: 'Keep The Privacy', p: 'Chat blurred under a lock' },
+  ];
+  const SIZES = [
+    { dir: 'iphone-6.3in-1206x2622', label: '6.3"  1206 × 2622', req: true },
+    { dir: 'iphone-6.9in-1290x2796', label: '6.9"  1290 × 2796' },
+    { dir: 'iphone-6.9in-1320x2868', label: '6.9"  1320 × 2868' },
+    { dir: 'iphone-6.5in-1284x2778', label: '6.5"  1284 × 2778' },
+  ];
+  const PHOTO_NAMES = {
+    'girl-base': 'Original photo', 'ref-face': 'Reference face', 'edit-faceswap': 'Face swap',
+    'edit-paris': 'Paris at golden hour', 'edit-jacket': 'Leather jacket', 'edit-pinkhair': 'Long pink hair',
+    'edit-neon': 'Neon relight', 'edit-anime': 'Anime portrait', 'dance-first-frame': 'Dance video, first frame',
+    'dance-poster': 'Dance video, poster',
+  };
+  const ORDER = ['girl-base', 'ref-face', 'edit-faceswap', 'edit-paris', 'edit-jacket', 'edit-pinkhair', 'edit-neon',
+                 'edit-anime', 'dance-first-frame', 'dance-poster'];
+  const mb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
+  let sizes = {};
+
+  // store preview strip
+  const strip = document.getElementById('strip');
+  SHOTS.forEach((s, i) => {
+    const img = document.createElement('img');
+    img.src = `web/shot-${s.id}.jpg`; img.alt = `Screenshot ${i + 1}: ${s.h}`; img.width = 645; img.height = 1398;
+    strip.appendChild(img);
+  });
+
+  // screenshot tabs and grid
+  const tabs = document.getElementById('tabs'), grid = document.getElementById('shots');
+  function renderShots(sizeIdx) {
+    const size = SIZES[sizeIdx];
+    [...tabs.children].forEach((t, i) => { t.setAttribute('aria-selected', i === sizeIdx); t.tabIndex = i === sizeIdx ? 0 : -1; });
+    grid.innerHTML = '';
+    SHOTS.forEach((s, i) => {
+      const path = `${size.dir}/${s.id}.png`;
+      const f = document.createElement('figure');
+      f.innerHTML = `<a href="${path}" target="_blank" rel="noopener"><img src="web/shot-${s.id}.jpg" width="645" height="1398" loading="lazy" alt="Screenshot ${i + 1}: ${s.h}"></a>
+        <div class="n">${String(i + 1).padStart(2, '0')}</div><div class="h">${s.h}</div><div class="p">${s.p}</div>
+        <a class="dl" href="${path}" download>Download PNG${sizes[path] ? ' (' + mb(sizes[path]) + ')' : ''}</a>`;
+      grid.appendChild(f);
+    });
+  }
+  SIZES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab'; b.setAttribute('role', 'tab'); b.innerHTML = s.label + (s.req ? '<em>Required</em>' : '');
+    b.addEventListener('click', () => renderShots(i));
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = (i + (e.key === 'ArrowRight' ? 1 : SIZES.length - 1)) % SIZES.length;
+      renderShots(n); tabs.children[n].focus();
+    });
+    tabs.appendChild(b);
+  });
+
+  // photos
+  const pg = document.getElementById('photogrid');
+  function renderPhotos() {
+    pg.innerHTML = '';
+    ORDER.forEach((p) => {
+      const path = `photos/${p}.png`;
+      const a = document.createElement('a');
+      a.href = path; a.download = '';
+      a.innerHTML = `<img src="web/photo-${p}.jpg" loading="lazy" alt="${PHOTO_NAMES[p]}"><span>${PHOTO_NAMES[p]}</span><small>PNG${sizes[path] ? ', ' + mb(sizes[path]) : ''}</small>`;
+      pg.appendChild(a);
+    });
+  }
+
+  fetch('web/manifest.json').then((r) => r.json()).then((m) => {
+    sizes = m.sizes || {};
+    document.querySelectorAll('[data-size]').forEach((el) => { const n = sizes[el.dataset.size]; if (n) el.textContent = mb(n); });
+    renderShots(0); renderPhotos();
+  }).catch(() => { renderShots(0); renderPhotos(); });
+</script>
+</body>
+</html>

@@ -1,4 +1,94 @@
-# superbot App Store pack
+# superbot.gg App Store asset pack
 
-Cosmos created this folder for you. Ask the agent in the chat panel for
-what you want to build and it will write the files here.
+Live: https://kiltrokills.github.io/superbot-app-store-pack/
+
+## The asset pack page
+
+`index.html` shows everything with download links: a preview of the product page (the header with the icon,
+name and subtitle drawn over it the way the App Store does, then the five screenshots in order), the header
+and its safe-area check, the screenshots in all four sizes, the video, the voice memo, the photos, and a
+before-you-submit checklist. "Download all" gets `superbot-app-store-pack.zip` from the latest GitHub Release
+(https://github.com/KiltroKills/superbot-app-store-pack/releases/latest); the zip is a release asset, not in git.
+
+It is published with GitHub Pages from `main` (repository root). To view it locally, run
+`python3 -m http.server 8765 --bind 127.0.0.1` in the repository root and open http://127.0.0.1:8765/.
+
+## Product page header
+
+`header/product-page-header-3840x1646.png`: Apple's product page header creative asset (iOS 27 and later),
+3840 x 1646, 21:9, PNG, no transparency. Plain black, matched to the app icon: the icon tile's soft vertical
+gradient, sampled at #2f2f2f (top), #232323 (middle) and #161617 (bottom), lightly dithered so it does not band.
+`header/header-safe-area-check.png` has the safe area outlined.
+Rebuild with `python3 -I work/header.py`.
+
+# Screenshots
+
+Five iPhone App Store screenshots in the format of ChatGPT's App Store set (headline over a phone), on a
+black, purple, pink and blue gradient, in superbot's light mobile chat UI.
+
+| Order | File | Headline | Chat |
+|---|---|---|---|
+| 1 | `edit-any-image.png` | Edit Any Image | Her photo + a reference face, "Replace her face with this face", "Face swapped." and the result |
+| 2 | `generate-any-video.png` | Generate Any Video | "Make a video of a girl dancing", "Here's your dance video." and a 3:4 video card (play button, 0:06) |
+| 3 | `give-any-prompt.png` | Give Any Prompt | "What’s really going on at Area 51?", then a sourced answer, **blurred** (only the prompt and "Thought 9s" are readable) |
+| 4 | `create-any-audio.png` | Create Any Audio | "Talk to me a bit", then a compact voice memo player (play button, real waveform, 0:12) and its transcript |
+| 5 | `keep-the-privacy.png` | Keep The Privacy | The phone with a lock on it: a chat with a grid of six other creations (neon, Paris, pink hair, the dancer, anime, leather jacket) heavily blurred under a black lock badge; status bar and composer stay sharp |
+
+Upload them in that order: the gradient is one panorama, and each screenshot's right edge carries into
+the next one's left edge, so the set reads as one strip in the store gallery.
+
+## Screenshot 3 and Apple's rules
+
+A conspiracy-theory prompt picked to sit clear of every rule that applies to screenshots (checked 2026-11-26):
+nothing political, so no candidates, parties or elections (Apple Ads policy 3.15); suitable for 4+ (App Review
+2.3.8); accuses no real person (1.1.1); and the answer under the blur is true (1.1.6 False information). No other
+app is named (2.3.7, 2.3.10: never write "unlike ChatGPT" in metadata). It replaced a 2020-election prompt
+(banned from Apple Ads under 3.15) and then a quit-your-job prompt.
+
+The answer is blurred (8 pt, `blur=True` in `build.py`); set `blur=False` to render it readable. Under the blur:
+"Secret spy planes, not aliens." A US Air Force test site at Groom Lake, Nevada, used since 1955; the CIA built it
+to test the U-2 (first flown there 4 August 1955), later the A-12 and F-117; the CIA's own history says U-2 and
+OXCART flights "accounted for more than one-half of all UFO reports during the late 1950s and most of the 1960s";
+the CIA confirmed the site in a history declassified in 2013. Sources: the CIA history (CIA reading room,
+CIA-RDP80B01676R004000110001-7), National Security Archive briefing books 434 and 443, BBC and CNBC (August 2013).
+It is written for the screenshot, not captured from superbot (guest chats were out of credits), so check superbot
+answers this prompt in the same spirit before submitting (2.3).
+
+## Before using screenshot 5 (privacy)
+
+A privacy headline is a product claim. superbot.gg itself says "private by default", but Apple expects claims in
+metadata to be true and verifiable (App Review 2.3, Apple Ads policy 1.5), so make sure the App Privacy details
+in App Store Connect back it up before submitting.
+
+## Files
+
+- `iphone-6.3in-1206x2622/`: **required** size (iPhone with Dynamic Island, medium display). App Store Connect
+  needs at least one iPhone screenshot at this size.
+- `iphone-6.9in-1290x2796/`: the master renders. `iphone-6.9in-1320x2868/`, `iphone-6.5in-1284x2778/`: the
+  other large sizes (all exports are cover-fit, at most a few px cropped).
+- `photos/`: the source photos and edits (`girl-base.png` restored from the X post, `ref-face.png`,
+  `edit-faceswap.png`, `dance-first-frame.png`, `dance-poster.png`).
+- `audio/voice-memo.wav`: the real 12.3 s voice memo the audio screen shows (Gemini TTS, voice Sulafat), and
+  `audio/voice-memo-transcript.txt`, its transcript, checked by speech-to-text to match the text on screen.
+- `video/dance-video.mp4`: the real 6 s, 1248x1664, 24 fps clip the video screen shows (no audio).
+- `contact.png`: all five side by side.
+- `work/`: the renderers (`build.py` for the screenshots, `header.py` for the header) and their inputs in `work/src/`.
+  Reference captures and scratch stay out of the repository (see `.gitignore`).
+
+All screenshots are RGB PNG with no alpha, as App Store Connect requires.
+
+## How it is built
+
+- The phone UI is HTML laid out in iOS points (393x852) and scaled 2.407x, using the app's own values read
+  from superbot.gg/chat in light mode: SF Pro Rounded, `#f0ede5` user bubbles with 16 pt corners and
+  12/16 padding, the "Thought Ns" line, a 23 pt medium lead line, grey 17 pt body text, 345 pt media cards with
+  the index badge and download button. The composer is the one in the iOS screenshot, simplified: no mode
+  toggle, no model chip, no top bar.
+- Not checked against the live app (guest chats were out of credits): the video card (the image card plus a
+  play button and a length pill) and the voice memo player (a
+  compact pill in the app's colors with the audio's real waveform).
+- Photos: restored and edited with Gemini 3 Pro Image. The dance clip: a Gemini 3 Pro Image still animated
+  with Grok Imagine Video 1.5 (image to video, 3:4, 1080p). Everyone shown is AI-generated and an adult.
+
+Rebuild: `python3 -I work/build.py` (needs Google Chrome). Headlines, prompts,
+answers and the slice of the gradient (`bg`) are in the `SCREENS` list at the top of the file.

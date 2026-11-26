@@ -1,0 +1,24 @@
+.DS_Store
+.tmp/
+
+# Local-only working files: third-party reference images, probe scripts and captures of superbot.gg,
+# render caches and check screenshots. The renderers and their inputs (work/build.py, work/header.py,
+# work/src/) are committed.
+work/refs/
+work/px/
+work/frames/
+work/*.mjs
+work/*.png
+work/*.jpg
+work/*.html
+work/*.log
+work/*.txt
+work/src/*.pcm
+work/src/*.mp4
+work/src/*.wav
+work/src/*-crop.png
+__pycache__/
+work/*.json
+
+# The all-in-one zip is a GitHub Release asset, not tracked in git.
+/superbot-app-store-pack.zip
