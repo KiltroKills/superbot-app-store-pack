@@ -84,7 +84,9 @@ The five screens as 9:16 X ad images (1080x1920 PNG): X's image app cards and we
 16:9, 9:16, 4:5 and 2:3, and the store screenshots are 9:19.5, so `work/x_ads_9x16.py` re-renders each one from
 `build.py` on a 9:16 canvas (same headline and phone, gradient widened). They run in the superbot X Ads account
 as ten ads, $10/day each, published one at a time on 27 November 2026, each after the previous one had its first
-impression. All ten were Active when the run ended.
+impression. When the run ended, nine were Active; the tenth, the website "Keep The Privacy" ad, was halted by X for
+"Deceptive & Fraudulent Content" before its first impression (the App Store "Keep The Privacy" ad, same image, is
+Active). Under the run's rule the halt stops the run; it was the last ad, and it is left as X set it.
 
 **App Store set:** campaign 43186757, "superbot App Store pack — App Store (iOS) — US 18+" (App installs objective).
 One ad group per screen, each $10/day: app card to superbot.gg on iOS (app 6812126412), US, any gender, 18 and up,
@@ -115,7 +117,7 @@ no interests or keywords. The card's URL is `superbot.gg/`, and X keeps the trac
 | Generate Any Video | Generate Any Video — App Store pack — website — US 18+ [sbasp-web-generate-any-video] | 2126453682354991443 | generate_any_video |
 | Give Any Prompt | Give Any Prompt — App Store pack — website — US 18+ [sbasp-web-give-any-prompt] | 2126455712129945870 | give_any_prompt |
 | Create Any Audio | Create Any Audio — App Store pack — website — US 18+ [sbasp-web-create-any-audio] | 2126460489228296246 | create_any_audio |
-| Keep The Privacy | Keep The Privacy — App Store pack — website — US 18+ [sbasp-web-keep-the-privacy] | 2126463868717179339 | keep_the_privacy |
+| Keep The Privacy (halted by X) | Keep The Privacy — App Store pack — website — US 18+ [sbasp-web-keep-the-privacy] | 2126463868717179339 | keep_the_privacy |
 
 Post text and card headline are the screen's own headline. Every ad has X's "Made with AI" label on, since the
 people in the images are AI-generated. X shows "Doesn't follow our Quality Policy" on these images, as it does on the
