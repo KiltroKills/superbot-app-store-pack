@@ -72,10 +72,31 @@ in App Store Connect back it up before submitting.
   `audio/voice-memo-transcript.txt`, its transcript, checked by speech-to-text to match the text on screen.
 - `video/dance-video.mp4`: the real 6 s, 1248x1664, 24 fps clip the video screen shows (no audio).
 - `contact.png`: all five side by side.
+- `x-ads/`: the five screens as 9:16 X ad images (see X ads below).
 - `work/`: the renderers (`build.py` for the screenshots, `header.py` for the header) and their inputs in `work/src/`.
   Reference captures and scratch stay out of the repository (see `.gitignore`).
 
 All screenshots are RGB PNG with no alpha, as App Store Connect requires.
+
+## X ads (`x-ads/`)
+
+The five screens as 9:16 X ad images (1080x1920 PNG): X's image app cards and website cards take 1:1, 1.91:1,
+16:9, 9:16, 4:5 and 2:3, and the store screenshots are 9:19.5, so `work/x_ads_9x16.py` re-renders each one from
+`build.py` on a 9:16 canvas (same headline and phone, gradient widened). They run in the superbot X Ads account
+as ten ads, $10/day each, published one at a time, each after the previous one had its first impression:
+
+- App Store set, campaign "superbot App Store pack — App Store (iOS) — US 18+" (App installs objective): one ad
+  group per screen, app card to superbot.gg on iOS, US, 18+, iOS only, App clicks, auto bid, X optimized
+  targeting on, no interests or keywords (the same settings as the "Edit images with superbot" ad group).
+  Names carry `[sbasp-app-<screen>]`. App cards take the app's store ID, not a URL, so these are told apart by
+  their ad group in X reporting.
+- Website set, campaign "superbot App Store pack — Website — US 18+" (Website traffic): the same five, all
+  devices, to `https://superbot.gg/?utm_source=x&utm_medium=paid_social&utm_campaign=app_store_pack&utm_content=<screen>`,
+  names `[sbasp-web-<screen>]`.
+
+Post text and headline are the screen's own headline. Every ad has X's "Made with AI" label on, since the people
+in the images are AI-generated. X shows "Doesn't follow our Quality Policy" on these images, as it does on the
+earlier faceswap ad that delivers normally.
 
 ## How it is built
 
