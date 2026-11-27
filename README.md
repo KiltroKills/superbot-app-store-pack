@@ -83,20 +83,44 @@ All screenshots are RGB PNG with no alpha, as App Store Connect requires.
 The five screens as 9:16 X ad images (1080x1920 PNG): X's image app cards and website cards take 1:1, 1.91:1,
 16:9, 9:16, 4:5 and 2:3, and the store screenshots are 9:19.5, so `work/x_ads_9x16.py` re-renders each one from
 `build.py` on a 9:16 canvas (same headline and phone, gradient widened). They run in the superbot X Ads account
-as ten ads, $10/day each, published one at a time, each after the previous one had its first impression:
+as ten ads, $10/day each, published one at a time on 27 November 2026, each after the previous one had its first
+impression. All ten were Active when the run ended.
 
-- App Store set, campaign "superbot App Store pack — App Store (iOS) — US 18+" (App installs objective): one ad
-  group per screen, app card to superbot.gg on iOS, US, 18+, iOS only, App clicks, auto bid, X optimized
-  targeting on, no interests or keywords (the same settings as the "Edit images with superbot" ad group).
-  Names carry `[sbasp-app-<screen>]`. App cards take the app's store ID, not a URL, so these are told apart by
-  their ad group in X reporting.
-- Website set, campaign "superbot App Store pack — Website — US 18+" (Website traffic): the same five, all
-  devices, to `https://superbot.gg/?utm_source=x&utm_medium=paid_social&utm_campaign=app_store_pack&utm_content=<screen>`,
-  names `[sbasp-web-<screen>]`.
+**App Store set:** campaign 43186757, "superbot App Store pack — App Store (iOS) — US 18+" (App installs objective).
+One ad group per screen, each $10/day: app card to superbot.gg on iOS (app 6812126412), US, any gender, 18 and up,
+iOS only, App clicks (paid per app click), auto bid, all placements, X optimized targeting on, no interests or
+keywords. These are the same settings as the "Edit images with superbot" ad group (57560461).
 
-Post text and headline are the screen's own headline. Every ad has X's "Made with AI" label on, since the people
-in the images are AI-generated. X shows "Doesn't follow our Quality Policy" on these images, as it does on the
-earlier faceswap ad that delivers normally.
+| Screen | Ad group | Post |
+|---|---|---|
+| Edit Any Image | Edit Any Image — App Store pack — iOS app — US 18+ [sbasp-app-edit-any-image] | 2126427336941727966 |
+| Generate Any Video | Generate Any Video — App Store pack — iOS app — US 18+ [sbasp-app-generate-any-video] | 2126429483607495021 |
+| Give Any Prompt | Give Any Prompt — App Store pack — iOS app — US 18+ [sbasp-app-give-any-prompt] | 2126438851304624467 |
+| Create Any Audio | Create Any Audio — App Store pack — iOS app — US 18+ [sbasp-app-create-any-audio] | 2126442144797974648 |
+| Keep The Privacy | Keep The Privacy — App Store pack — iOS app — US 18+ [sbasp-app-keep-the-privacy] | 2126446644921307416 |
+
+X's app card takes the app's store ID, not a URL, so these ads carry no tracking link; X reports each ad group
+on its own. Apple's App Store campaign links (`?pt=<provider token>&ct=<campaign>`) would need separate link ads
+and the App Store Connect provider token.
+
+**Website set:** campaign 43187214, "superbot App Store pack — Website — US 18+" (Website traffic objective).
+One ad group per screen, each $10/day: website card to superbot.gg, US, any gender, 18 and up, all devices (mobile
+and desktop), Link clicks (paid per impression, X's default), auto bid, all placements, X optimized targeting on,
+no interests or keywords. The card's URL is `superbot.gg/`, and X keeps the tracking in its own URL tracking field:
+`https://superbot.gg/?utm_source=x&utm_medium=paid_social&utm_campaign=app_store_pack&utm_content=<screen>`.
+
+| Screen | Ad group | Post | `utm_content` |
+|---|---|---|---|
+| Edit Any Image | Edit Any Image — App Store pack — website — US 18+ [sbasp-web-edit-any-image] | 2126450138956890187 | edit_any_image |
+| Generate Any Video | Generate Any Video — App Store pack — website — US 18+ [sbasp-web-generate-any-video] | 2126453682354991443 | generate_any_video |
+| Give Any Prompt | Give Any Prompt — App Store pack — website — US 18+ [sbasp-web-give-any-prompt] | 2126455712129945870 | give_any_prompt |
+| Create Any Audio | Create Any Audio — App Store pack — website — US 18+ [sbasp-web-create-any-audio] | 2126460489228296246 | create_any_audio |
+| Keep The Privacy | Keep The Privacy — App Store pack — website — US 18+ [sbasp-web-keep-the-privacy] | 2126463868717179339 | keep_the_privacy |
+
+Post text and card headline are the screen's own headline. Every ad has X's "Made with AI" label on, since the
+people in the images are AI-generated. X shows "Doesn't follow our Quality Policy" on these images, as it does on the
+earlier faceswap ad that delivers normally. The v1 release zip was built before the X ads and does not include
+`x-ads/`; the images are in this repository.
 
 ## How it is built
 
