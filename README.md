@@ -29,7 +29,7 @@ black, purple, pink and blue gradient, in superbot's light mobile chat UI.
 | Order | File | Headline | Chat |
 |---|---|---|---|
 | 1 | `edit-any-image.png` | Edit Any Image | Her photo + a reference face, "Replace her face with this face", "Face swapped." and the result |
-| 2 | `generate-any-video.png` | Generate Any Video | "Make a video of a girl dancing", "Here's your dance video." and a 3:4 video card (play button, 0:06) |
+| 2 | `generate-any-video.png` | Generate Any Video | Her photo + a mannequin pose reference, "Make her dance in this pose", "Here's her dance video." and a video card whose poster is her in that pose (play button, 0:06) |
 | 3 | `give-any-prompt.png` | Give Any Prompt | "What’s really going on at Area 51?", then a sourced answer, **blurred** (only the prompt and "Thought 9s" are readable) |
 | 4 | `create-any-audio.png` | Create Any Audio | "Talk to me a bit", then a compact voice memo player (play button, real waveform, 0:12) and its transcript |
 | 5 | `keep-the-privacy.png` | Keep The Privacy | The phone with a lock on it: a chat with a grid of six other creations (neon, Paris, pink hair, the dancer, anime, leather jacket) heavily blurred under a black lock badge; status bar and composer stay sharp |
@@ -67,10 +67,12 @@ in App Store Connect back it up before submitting.
 - `iphone-6.9in-1290x2796/`: the master renders. `iphone-6.9in-1320x2868/`, `iphone-6.5in-1284x2778/`: the
   other large sizes (all exports are cover-fit, at most a few px cropped).
 - `photos/`: the source photos and edits (`girl-base.png` restored from the X post, `ref-face.png`,
-  `edit-faceswap.png`, `dance-first-frame.png`, `dance-poster.png`).
+  `edit-faceswap.png`; the video screen's uploads `pose-girl.png` and `pose-ref.png` and its clip's first frame
+  `pose-dance-poster.png`; the header-era edits and `dance-poster.png`, which the privacy screen's blurred grid uses).
 - `audio/voice-memo.wav`: the real 12.3 s voice memo the audio screen shows (Gemini TTS, voice Sulafat), and
   `audio/voice-memo-transcript.txt`, its transcript, checked by speech-to-text to match the text on screen.
-- `video/dance-video.mp4`: the real 6 s, 1248x1664, 24 fps clip the video screen shows (no audio).
+- `video/pose-dance-video.mp4`: the real 6 s, 1440x1440, 24 fps clip the video screen shows (no audio). It opens
+  in the pose from `pose-ref.png`, dances, and lands back in it.
 - `contact.png`: all five side by side.
 - `x-ads/`: the five screens as 9:16 X ad images (see X ads below).
 - `work/`: the renderers (`build.py` for the screenshots, `header.py` for the header) and their inputs in `work/src/`.
@@ -134,8 +136,10 @@ earlier faceswap ad that delivers normally. The v1 release zip was built before 
 - Not checked against the live app (guest chats were out of credits): the video card (the image card plus a
   play button and a length pill) and the voice memo player (a
   compact pill in the app's colors with the audio's real waveform).
-- Photos: restored and edited with Gemini 3 Pro Image. The dance clip: a Gemini 3 Pro Image still animated
-  with Grok Imagine Video 1.5 (image to video, 3:4, 1080p). Everyone shown is AI-generated and an adult.
+- Photos: restored and edited with Gemini 3 Pro Image. The pose clip: Gemini 3 Pro Image put the woman from
+  `pose-girl.png` into the pose from `pose-ref.png` (a clean redraw of the user's mannequin sketch), zoomed out
+  and outpainted so the whole pose fits the 345x294 pt card (`work/src/pose-dance-first-frame.png`), then animated
+  with Grok Imagine Video 1.5 (image to video, 1:1, 1080p). Everyone shown is AI-generated and an adult.
 
 Rebuild: `python3 -I work/build.py` (needs Google Chrome). Headlines, prompts,
 answers and the slice of the gradient (`bg`) are in the `SCREENS` list at the top of the file.

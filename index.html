@@ -89,7 +89,7 @@
   .shots a.dl:hover { text-decoration: underline; }
 
   .media { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; margin-top: 24px; align-items: start; }
-  .media video { border-radius: var(--r); width: 100%; background: #000; }
+  .media video { border-radius: var(--r); width: 100%; height: auto; background: #000; }
   .audio { background: var(--surface); border-radius: var(--r); padding: 24px; }
   .audio h3, .media h3 { font-size: 17px; font-weight: 600; }
   .audio audio { width: 100%; margin-top: 14px; }
@@ -131,7 +131,7 @@
     <img src="web/icon.png" alt="">
     <div><div class="t">superbot.gg App Store asset pack</div><div class="s">Product page header, 5 screenshots in 4 sizes, video, audio and photos</div></div>
     <span class="grow"></span>
-    <a class="btn primary" href="https://github.com/KiltroKills/superbot-app-store-pack/releases/latest/download/superbot-app-store-pack.zip">Download all <small id="zipsize">.zip, 96 MB</small></a>
+    <a class="btn primary" href="https://github.com/KiltroKills/superbot-app-store-pack/releases/latest/download/superbot-app-store-pack.zip">Download all <small id="zipsize">.zip, 102 MB</small></a>
   </div>
 
   <section class="preview" aria-label="Product page preview">
@@ -179,9 +179,9 @@
     <p class="lede">The real clips behind screenshots 2 and 4.</p>
     <div class="media">
       <figure>
-        <video src="video/dance-video.mp4" poster="web/photo-dance-poster.jpg" controls muted loop playsinline preload="metadata"></video>
-        <figcaption>Dance video, 6 s, 1248 × 1664, 24 fps, no audio</figcaption>
-        <div class="actions"><a class="btn" href="video/dance-video.mp4" download>Download MP4 <small data-size="video/dance-video.mp4"></small></a></div>
+        <video src="video/pose-dance-video.mp4" poster="web/photo-pose-dance-poster.jpg" width="1440" height="1440" controls muted loop playsinline preload="metadata"></video>
+        <figcaption>Pose dance video, 6 s, 1440 × 1440, 24 fps, no audio. It opens in the pose and lands back in it.</figcaption>
+        <div class="actions"><a class="btn" href="video/pose-dance-video.mp4" download>Download MP4 <small data-size="video/pose-dance-video.mp4"></small></a></div>
       </figure>
       <div class="audio">
         <h3>Voice memo, 12 s</h3>
@@ -219,7 +219,7 @@
 <script>
   const SHOTS = [
     { id: 'edit-any-image', h: 'Edit Any Image', p: '“Replace her face with this face”' },
-    { id: 'generate-any-video', h: 'Generate Any Video', p: '“Make a video of a girl dancing”' },
+    { id: 'generate-any-video', h: 'Generate Any Video', p: 'Her photo + a pose, “Make her dance in this pose”' },
     { id: 'give-any-prompt', h: 'Give Any Prompt', p: '“What’s really going on at Area 51?”' },
     { id: 'create-any-audio', h: 'Create Any Audio', p: '“Talk to me a bit”, answered with a voice memo' },
     { id: 'keep-the-privacy', h: 'Keep The Privacy', p: 'Chat blurred under a lock' },
@@ -233,11 +233,11 @@
   const PHOTO_NAMES = {
     'girl-base': 'Original photo', 'ref-face': 'Reference face', 'edit-faceswap': 'Face swap',
     'edit-paris': 'Paris at golden hour', 'edit-jacket': 'Leather jacket', 'edit-pinkhair': 'Long pink hair',
-    'edit-neon': 'Neon relight', 'edit-anime': 'Anime portrait', 'dance-first-frame': 'Dance video, first frame',
-    'dance-poster': 'Dance video, poster',
+    'edit-neon': 'Neon relight', 'edit-anime': 'Anime portrait', 'pose-girl': 'Her photo (uploaded)',
+    'pose-ref': 'Pose reference', 'pose-dance-poster': 'Pose video, first frame', 'dance-poster': 'Dancer (privacy grid)',
   };
-  const ORDER = ['girl-base', 'ref-face', 'edit-faceswap', 'edit-paris', 'edit-jacket', 'edit-pinkhair', 'edit-neon',
-                 'edit-anime', 'dance-first-frame', 'dance-poster'];
+  const ORDER = ['girl-base', 'ref-face', 'edit-faceswap', 'pose-girl', 'pose-ref', 'pose-dance-poster', 'edit-paris',
+                 'edit-jacket', 'edit-pinkhair', 'edit-neon', 'edit-anime', 'dance-poster'];
   const mb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
   let sizes = {};
 

@@ -24,11 +24,14 @@ SCREENS = [
     dict(id='edit-any-image', bg=3, head=['Edit Any Image'], thumbs=['girl-base', 'ref-face'],
          prompt='Replace her face with this face', thought='4s', lead='Face swapped.', result='edit-faceswap'),
     # The next slice of the same panorama, so the pair reads as one strip in the store gallery.
-    # A text-only prompt (nothing attached) and a 3:4 video card: the real clip's poster frame,
-    # with a play button and its length.
-    dict(id='generate-any-video', bg=4, head=['Generate Any Video'], thumbs=[],
-         prompt='Make a video of a girl dancing', thought='6s', lead='Here’s your dance video.',
-         result='dance-poster', card_h=460, duration='0:06'),
+    # The user attaches a photo of a woman and a mannequin pose (thumbs at the same 128x160 as the
+    # face swap; the pose drawing is white on white, so it gets a hairline edge). The reply is the
+    # real clip (src/pose-dance-video.mp4, 1:1, 6 s): its first frame, her in that pose, is the
+    # poster. card_h 294 ends the card where the old 460 one did (649 pt), clear of the composer.
+    dict(id='generate-any-video', bg=4, head=['Generate Any Video'], thumbs=['pose-girl', 'pose-ref'],
+         thumb_edge=['pose-ref'],
+         prompt='Make her dance in this pose', thought='6s', lead='Here’s her dance video.',
+         result='pose-dance-poster', card_h=294, duration='0:06'),
     # A conspiracy-theory prompt that stays clear of Apple's rules: nothing political (Apple Ads 3.15),
     # 4+ (2.3.8), accuses no real person (1.1.1), and the answer is true (1.1.6). Facts checked
     # 2026-11-26: first U-2 flight at Groom Lake 1955-08-04 (CIA history via CNBC / National Security
@@ -108,7 +111,8 @@ def phone(sc):
     thumbs = ''
     tw, th = 128, 160
     for i, t in enumerate(sc['thumbs']):
-        thumbs += f'<img class="thumb" src="{fit(t, tw, th, sc["id"] + "-t" + str(i))}" style="width:{tw}px;height:{th}px">'
+        cls = 'thumb edge' if t in sc.get('thumb_edge', []) else 'thumb'
+        thumbs += f'<img class="{cls}" src="{fit(t, tw, th, sc["id"] + "-t" + str(i))}" style="width:{tw}px;height:{th}px">'
     media = f'<div class="u-media">{thumbs}</div>' if thumbs else ''
     row_style = '' if thumbs else ' style="margin-top:0"'
     asset = ''
@@ -220,6 +224,7 @@ body {{
 .today::before, .today::after {{ content: ""; flex: 1; height: 1px; background: #e3dfd6; }}
 .u-media {{ display: flex; justify-content: flex-end; gap: 8px; }}
 .thumb {{ border-radius: 16px; object-fit: cover; display: block; }}
+.thumb.edge {{ outline: 1px solid #e3dfd6; outline-offset: -1px; }}
 .u-row {{ display: flex; justify-content: flex-end; margin-top: 6px; }}
 .bubble {{ max-width: 85%; background: #f0ede5; border-radius: 16px; padding: 12px 16px; font-size: 17px; line-height: 23px; }}
 .thought {{ margin-top: 13px; font-size: 15px; line-height: 18px; color: #5f5b52; display: flex; align-items: center; gap: 3px; }}
