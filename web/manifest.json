@@ -15,8 +15,8 @@
  ],
  "sizes": {
   "iphone-6.5in-1284x2778": 224,
-  "contact.png": 2115377,
-  "README.md": 11956,
+  "contact.png": 2039810,
+  "README.md": 11945,
   "iphone-6.9in-1290x2796": 224,
   "iphone-6.3in-1206x2622": 224,
   "iphone-6.9in-1320x2868": 224,
@@ -53,14 +53,14 @@
   "photos/edit-anime.png": 4573757,
   "header/header-safe-area-check.png": 3192804,
   "header/product-page-header-3840x1646.png": 3156849,
-  "index.html": 17784,
+  "index.html": 17934,
   "video/pose-dance-video.mp4": 7963427,
   "photos/pose-girl.png": 6428213,
   "photos/pose-dance-poster.png": 2226783,
   "photos/pose-ref.png": 3467741,
-  "iphone-6.3in-1206x2622/try-incognito-mode.png": 1075347,
-  "iphone-6.5in-1284x2778/try-incognito-mode.png": 1148488,
-  "iphone-6.9in-1290x2796/try-incognito-mode.png": 1020768,
-  "iphone-6.9in-1320x2868/try-incognito-mode.png": 1219896
+  "iphone-6.3in-1206x2622/try-incognito-mode.png": 888039,
+  "iphone-6.5in-1284x2778/try-incognito-mode.png": 948732,
+  "iphone-6.9in-1290x2796/try-incognito-mode.png": 834891,
+  "iphone-6.9in-1320x2868/try-incognito-mode.png": 1006106
  }
 }

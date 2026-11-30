@@ -70,14 +70,24 @@ SCREENS = [
          grid=['edit-neon', 'edit-paris', 'edit-pinkhair', 'dance-poster', 'edit-anime', 'edit-jacket'],
          locked=True),
     # Incognito Mode, in the app's own dark theme (the user's captures of it are dark): the incognito
-    # button top right (a light circle, the mode on) and, hanging under it, the "Incognito Chats" card
-    # from the app. The chat behind (her photo relit like a music video) is blurred 8 px, like the
-    # blurred answer on Give Any Prompt, so it reads as a chat but not its details. Icon: Lucide hat-glasses, crown filled, as in
-    # the app. Colours are superbot.gg's dark tokens: bg #000000, card #0d0d0d, raised #181818,
-    # line #262626, fg #ececec, muted #b3b3b3, legal #808080.
-    dict(id='try-incognito-mode', bg=8, head=['Try Incognito Mode'], theme='dark', thumbs=['girl-base'],
-         prompt='Light it like a music video', thought='3s', lead='Here’s your neon shot.',
-         result='edit-neon', incognito=True),
+    # button top right (a light circle, the mode on) and the app's "Incognito Chats" card centred over
+    # a text-only chat (the user asked for text, not images, behind it), blurred 8 px like the answer
+    # on Give Any Prompt so it reads as a chat but not its words. Icon: Lucide hat-glasses, crown
+    # filled, as in the app. Colours are superbot.gg's dark tokens: bg #000000, card #0d0d0d,
+    # raised #181818, line #262626, line-strong #5c5c5c, fg #ececec, muted #b3b3b3, legal #808080.
+    dict(id='try-incognito-mode', bg=8, head=['Try Incognito Mode'], theme='dark', thumbs=[],
+         prompt='Help me plan a surprise party for my sister', thought='4s',
+         lead='Here’s a plan she won’t see coming.',
+         body=['Keep it small and close to home, so nothing looks out of place.',
+               ['Pick a Saturday she’s already free, and ask a friend to keep her busy until 7.',
+                'Invite 12 of her favorite people in a group chat she isn’t in.',
+                'Order her favorite cake and hide it at a neighbor’s.',
+                'Have everyone park around the corner and wait with the lights off.'],
+               'On the day:',
+               ['Text her friend “on our way” as a signal, so everyone hides.',
+                'Lights on and a big “surprise” the second she opens the door.'],
+               'Want me to write the invite message?'],
+         incognito=True),
 ]
 
 # Lucide icon paths (24x24 viewBox)
@@ -296,7 +306,9 @@ body {{
 .screen.dark {{ background: #000000; color: #ececec; }}
 .dark .status .time {{ color: #ffffff; }}
 .dark .bubble, .dark .asset {{ background: #181818; }}
-.dark .thought {{ color: #b3b3b3; }}
+.dark .thought, .dark .body, .dark .pts {{ color: #b3b3b3; }}
+.dark .body b, .dark .pts b {{ color: #ececec; }}
+.dark .pts li::marker {{ color: #5c5c5c; }}
 .dark .composer {{ background: #181818; box-shadow: 0 -1px 0 #262626; }}
 .dark .ph {{ color: #808080; }}
 .dark .cbtn {{ background: #262626; }}
@@ -305,10 +317,10 @@ body {{
 .chat.incog {{ padding-top: 66px; filter: blur(8px); }}
 .incog-btn {{ position: absolute; right: 20px; top: 60px; width: 40px; height: 40px; border-radius: 50%; background: #e9e9e9;
   display: flex; align-items: center; justify-content: center; z-index: 3; }}
-.incog-card {{ position: absolute; right: 12px; top: 112px; display: flex; align-items: center; gap: 12px; padding: 14px 18px 14px 14px;
-  border-radius: 16px; background: #0d0d0d; box-shadow: inset 0 0 0 1px #262626, 0 14px 36px rgba(0,0,0,.5); z-index: 3; }}
-.incog-card::before {{ content: ""; position: absolute; right: 22px; top: -6px; width: 12px; height: 12px; background: #0d0d0d;
-  border-left: 1px solid #262626; border-top: 1px solid #262626; transform: rotate(45deg); }}
+/* centred where Keep The Privacy's lock sits: the middle of the chat area (54 to 675 pt) */
+.incog-card {{ position: absolute; left: 50%; top: 364px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px 14px 14px; border-radius: 16px; background: #0d0d0d; box-shadow: inset 0 0 0 1px #262626, 0 14px 36px rgba(0,0,0,.6);
+  z-index: 3; }}
 .incog-card .ic {{ flex: none; width: 44px; height: 44px; border-radius: 50%; background: #181818; box-shadow: inset 0 0 0 1px #262626;
   display: flex; align-items: center; justify-content: center; }}
 .incog-card .tx {{ display: flex; flex-direction: column; gap: 3px; }}

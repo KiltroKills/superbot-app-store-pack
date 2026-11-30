@@ -33,7 +33,7 @@ black, purple, pink and blue gradient, in superbot's light mobile chat UI.
 | 3 | `give-any-prompt.png` | Give Any Prompt | "What’s really going on at Area 51?", then a sourced answer, **blurred** (only the prompt and "Thought 9s" are readable) |
 | 4 | `create-any-audio.png` | Create Any Audio | "Talk to me a bit", then a compact voice memo player (play button, real waveform, 0:12) and its transcript |
 | 5 | `keep-the-privacy.png` | Keep The Privacy | The phone with a lock on it: a chat with a grid of six other creations (neon, Paris, pink hair, the dancer, anime, leather jacket) heavily blurred under a black lock badge; status bar and composer stay sharp |
-| 6 | `try-incognito-mode.png` | Try Incognito Mode | The app in its dark theme with Incognito Chats on: the incognito button (light circle, hat and glasses) top right and the "Incognito Chats / Chats are not saved in your history" card under it, as in the user's captures of the app; the chat behind (her photo relit like a music video) blurred 8 px |
+| 6 | `try-incognito-mode.png` | Try Incognito Mode | The app in its dark theme with Incognito Chats on: the incognito button (light circle, hat and glasses) top right and the "Incognito Chats / Chats are not saved in your history" card centred, as in the user's captures of the app, over a text-only chat (planning a surprise party) blurred 8 px |
 
 Upload them in that order: the gradient is one panorama, and each screenshot's right edge carries into
 the next one's left edge, so the set reads as one strip in the store gallery.
@@ -139,8 +139,8 @@ earlier faceswap ad that delivers normally. The v1 release zip was built before 
   compact pill in the app's colors with the audio's real waveform).
 - The incognito screen: the button and the "Incognito Chats" card are drawn from the user's captures of the app's
   dark theme, in superbot.gg's dark tokens (`#000000`, `#0d0d0d`, `#181818`, `#262626`, `#ececec`, `#b3b3b3`) and
-  Lucide's hat-glasses icon with the crown filled. Showing the card as a popover under the button is this pack's
-  layout, not a capture.
+  Lucide's hat-glasses icon with the crown filled. Centring the card over the blurred chat is this pack's layout,
+  not a capture.
 - Photos: restored and edited with Gemini 3 Pro Image. The pose clip: Gemini 3 Pro Image put the woman from
   `pose-girl.png` into the pose from `pose-ref.png` (a clean redraw of the user's mannequin sketch), zoomed out
   and outpainted so the whole pose fits the 345x294 pt card (`work/src/pose-dance-first-frame.png`), then animated

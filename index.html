@@ -131,7 +131,7 @@
     <img src="web/icon.png" alt="">
     <div><div class="t">superbot.gg App Store asset pack</div><div class="s">Product page header, 6 screenshots in 4 sizes, video, audio and photos</div></div>
     <span class="grow"></span>
-    <a class="btn primary" href="https://github.com/KiltroKills/superbot-app-store-pack/releases/latest/download/superbot-app-store-pack.zip">Download all <small id="zipsize">.zip, 107 MB</small></a>
+    <a class="btn primary" href="https://github.com/KiltroKills/superbot-app-store-pack/releases/latest/download/superbot-app-store-pack.zip">Download all <small id="zipsize">.zip, 106 MB</small></a>
   </div>
 
   <section class="preview" aria-label="Product page preview">
@@ -218,6 +218,8 @@
 </div>
 
 <script>
+  // Bump V whenever renders change, so a normal reload fetches them instead of a cached copy.
+  const V = '2026-11-30c';
   const SHOTS = [
     { id: 'edit-any-image', h: 'Edit Any Image', p: '“Replace her face with this face”' },
     { id: 'generate-any-video', h: 'Generate Any Video', p: 'Her photo + a pose, “Put her in this pose in a video”' },
@@ -247,7 +249,7 @@
   const strip = document.getElementById('strip');
   SHOTS.forEach((s, i) => {
     const img = document.createElement('img');
-    img.src = `web/shot-${s.id}.jpg`; img.alt = `Screenshot ${i + 1}: ${s.h}`; img.width = 645; img.height = 1398;
+    img.src = `web/shot-${s.id}.jpg?v=${V}`; img.alt = `Screenshot ${i + 1}: ${s.h}`; img.width = 645; img.height = 1398;
     strip.appendChild(img);
   });
 
@@ -260,7 +262,7 @@
     SHOTS.forEach((s, i) => {
       const path = `${size.dir}/${s.id}.png`;
       const f = document.createElement('figure');
-      f.innerHTML = `<a href="${path}" target="_blank" rel="noopener"><img src="web/shot-${s.id}.jpg" width="645" height="1398" loading="lazy" alt="Screenshot ${i + 1}: ${s.h}"></a>
+      f.innerHTML = `<a href="${path}?v=${V}" target="_blank" rel="noopener"><img src="web/shot-${s.id}.jpg?v=${V}" width="645" height="1398" loading="lazy" alt="Screenshot ${i + 1}: ${s.h}"></a>
         <div class="n">${String(i + 1).padStart(2, '0')}</div><div class="h">${s.h}</div><div class="p">${s.p}</div>
         <a class="dl" href="${path}" download>Download PNG${sizes[path] ? ' (' + mb(sizes[path]) + ')' : ''}</a>`;
       grid.appendChild(f);
@@ -286,7 +288,7 @@
       const path = `photos/${p}.png`;
       const a = document.createElement('a');
       a.href = path; a.download = '';
-      a.innerHTML = `<img src="web/photo-${p}.jpg" loading="lazy" alt="${PHOTO_NAMES[p]}"><span>${PHOTO_NAMES[p]}</span><small>PNG${sizes[path] ? ', ' + mb(sizes[path]) : ''}</small>`;
+      a.innerHTML = `<img src="web/photo-${p}.jpg?v=${V}" loading="lazy" alt="${PHOTO_NAMES[p]}"><span>${PHOTO_NAMES[p]}</span><small>PNG${sizes[path] ? ', ' + mb(sizes[path]) : ''}</small>`;
       pg.appendChild(a);
     });
   }
