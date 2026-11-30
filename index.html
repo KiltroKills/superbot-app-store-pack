@@ -55,7 +55,7 @@
     padding: .5cqw 1.3cqw; border-radius: 9999px; }
   .cap { color: var(--muted); font-size: 14px; margin-top: 12px; max-width: 70ch; }
 
-  .strip { margin-top: 28px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .strip { margin-top: 28px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
   .strip img { border-radius: 12px; width: 100%; height: auto; }
   .strip img { grid-row: 2; }
   .search-mark { grid-row: 1; grid-column: 1 / span 3; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
@@ -80,7 +80,7 @@
   .tab em { font-style: normal; color: var(--accent); margin-left: 6px; }
   .tab[aria-selected="true"] em { color: var(--accent); }
 
-  .shots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+  .shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
   .shots figure img { border-radius: 12px; }
   .shots .n { font: 500 13px var(--mono); color: var(--muted); margin-top: 12px; }
   .shots .h { font-weight: 600; margin-top: 2px; }
@@ -129,9 +129,9 @@
 <div class="wrap">
   <div class="bar">
     <img src="web/icon.png" alt="">
-    <div><div class="t">superbot.gg App Store asset pack</div><div class="s">Product page header, 5 screenshots in 4 sizes, video, audio and photos</div></div>
+    <div><div class="t">superbot.gg App Store asset pack</div><div class="s">Product page header, 6 screenshots in 4 sizes, video, audio and photos</div></div>
     <span class="grow"></span>
-    <a class="btn primary" href="https://github.com/KiltroKills/superbot-app-store-pack/releases/latest/download/superbot-app-store-pack.zip">Download all <small id="zipsize">.zip, 102 MB</small></a>
+    <a class="btn primary" href="https://github.com/KiltroKills/superbot-app-store-pack/releases/latest/download/superbot-app-store-pack.zip">Download all <small id="zipsize">.zip, 107 MB</small></a>
   </div>
 
   <section class="preview" aria-label="Product page preview">
@@ -205,9 +205,10 @@
     <h2 id="h-before">Before you submit</h2>
     <ul class="checks">
       <li><b>Sizes.</b> <span>Upload the 6.3" set (1206 × 2622) at least; the 6.9" and 6.5" sets are there if you want exact sizes for every device.</span></li>
-      <li><b>Order.</b> <span>Edit Any Image, Generate Any Video, Give Any Prompt, Create Any Audio, Keep The Privacy. The first three show in search results.</span></li>
+      <li><b>Order.</b> <span>Edit Any Image, Generate Any Video, Give Any Prompt, Create Any Audio, Keep The Privacy, Try Incognito Mode. The first three show in search results.</span></li>
       <li><b>Give Any Prompt.</b> <span>The blurred answer was written for the screenshot; check superbot answers the Area 51 question in the same spirit (App Review 2.3).</span></li>
       <li><b>Keep The Privacy.</b> <span>A privacy headline is a claim; make sure the App Privacy details in App Store Connect back it up.</span></li>
+      <li><b>Try Incognito Mode.</b> <span>Shows the app's Incognito Chats toggle and its promise that chats are not saved in your history; that has to stay true in the build you submit.</span></li>
       <li><b>No other apps.</b> <span>Never name ChatGPT or another app in screenshots, captions or the header (App Review 2.3.7, 2.3.10).</span></li>
       <li><b>Header.</b> <span>PNG only, no transparency. Use the Preview tool in App Store Connect to check the crop on iPhone and iPad.</span></li>
     </ul>
@@ -223,6 +224,7 @@
     { id: 'give-any-prompt', h: 'Give Any Prompt', p: '“What’s really going on at Area 51?”' },
     { id: 'create-any-audio', h: 'Create Any Audio', p: '“Talk to me a bit”, answered with a voice memo' },
     { id: 'keep-the-privacy', h: 'Keep The Privacy', p: 'Chat blurred under a lock' },
+    { id: 'try-incognito-mode', h: 'Try Incognito Mode', p: 'Incognito Chats on, in the dark theme' },
   ];
   const SIZES = [
     { dir: 'iphone-6.3in-1206x2622', label: '6.3"  1206 × 2622', req: true },

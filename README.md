@@ -5,7 +5,7 @@ Live: https://kiltrokills.github.io/superbot-app-store-pack/
 ## The asset pack page
 
 `index.html` shows everything with download links: a preview of the product page (the header with the icon,
-name and subtitle drawn over it the way the App Store does, then the five screenshots in order), the header
+name and subtitle drawn over it the way the App Store does, then the six screenshots in order), the header
 and its safe-area check, the screenshots in all four sizes, the video, the voice memo, the photos, and a
 before-you-submit checklist. "Download all" gets `superbot-app-store-pack.zip` from the latest GitHub Release
 (https://github.com/KiltroKills/superbot-app-store-pack/releases/latest); the zip is a release asset, not in git.
@@ -23,7 +23,7 @@ Rebuild with `python3 -I work/header.py`.
 
 # Screenshots
 
-Five iPhone App Store screenshots in the format of ChatGPT's App Store set (headline over a phone), on a
+Six iPhone App Store screenshots in the format of ChatGPT's App Store set (headline over a phone), on a
 black, purple, pink and blue gradient, in superbot's light mobile chat UI.
 
 | Order | File | Headline | Chat |
@@ -33,6 +33,7 @@ black, purple, pink and blue gradient, in superbot's light mobile chat UI.
 | 3 | `give-any-prompt.png` | Give Any Prompt | "What’s really going on at Area 51?", then a sourced answer, **blurred** (only the prompt and "Thought 9s" are readable) |
 | 4 | `create-any-audio.png` | Create Any Audio | "Talk to me a bit", then a compact voice memo player (play button, real waveform, 0:12) and its transcript |
 | 5 | `keep-the-privacy.png` | Keep The Privacy | The phone with a lock on it: a chat with a grid of six other creations (neon, Paris, pink hair, the dancer, anime, leather jacket) heavily blurred under a black lock badge; status bar and composer stay sharp |
+| 6 | `try-incognito-mode.png` | Try Incognito Mode | The app in its dark theme with Incognito Chats on: the incognito button (light circle, hat and glasses) top right and the "Incognito Chats / Chats are not saved in your history" card under it, as in the user's captures of the app; the chat behind (her photo relit like a music video) blurred 8 px |
 
 Upload them in that order: the gradient is one panorama, and each screenshot's right edge carries into
 the next one's left edge, so the set reads as one strip in the store gallery.
@@ -73,7 +74,7 @@ in App Store Connect back it up before submitting.
   `audio/voice-memo-transcript.txt`, its transcript, checked by speech-to-text to match the text on screen.
 - `video/pose-dance-video.mp4`: the real 6 s, 1440x1440, 24 fps clip the video screen shows (no audio). It opens
   in the pose from `pose-ref.png`, dances, and lands back in it.
-- `contact.png`: all five side by side.
+- `contact.png`: all six side by side.
 - `x-ads/`: the five screens as 9:16 X ad images (see X ads below).
 - `work/`: the renderers (`build.py` for the screenshots, `header.py` for the header) and their inputs in `work/src/`.
   Reference captures and scratch stay out of the repository (see `.gitignore`).
@@ -136,6 +137,10 @@ earlier faceswap ad that delivers normally. The v1 release zip was built before 
 - Not checked against the live app (guest chats were out of credits): the video card (the image card plus a
   play button and a length pill) and the voice memo player (a
   compact pill in the app's colors with the audio's real waveform).
+- The incognito screen: the button and the "Incognito Chats" card are drawn from the user's captures of the app's
+  dark theme, in superbot.gg's dark tokens (`#000000`, `#0d0d0d`, `#181818`, `#262626`, `#ececec`, `#b3b3b3`) and
+  Lucide's hat-glasses icon with the crown filled. Showing the card as a popover under the button is this pack's
+  layout, not a capture.
 - Photos: restored and edited with Gemini 3 Pro Image. The pose clip: Gemini 3 Pro Image put the woman from
   `pose-girl.png` into the pose from `pose-ref.png` (a clean redraw of the user's mannequin sketch), zoomed out
   and outpainted so the whole pose fits the 345x294 pt card (`work/src/pose-dance-first-frame.png`), then animated

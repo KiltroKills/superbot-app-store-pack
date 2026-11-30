@@ -14,7 +14,7 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 E = html.escape
 
 W, H = 1290, 2796           # App Store 6.9" portrait
-N = 8                       # slices in the panorama (the pack uses slices 3 to 7)
+N = 9                       # slices in the panorama (the pack uses slices 3 to 8)
 ZOOM = 2.407                # px per iOS point inside the phone
 SCREEN_W, SCREEN_H = 393, 852
 
@@ -69,6 +69,15 @@ SCREENS = [
          prompt='Make me a few more looks', thought='5s', lead='Here are six more.',
          grid=['edit-neon', 'edit-paris', 'edit-pinkhair', 'dance-poster', 'edit-anime', 'edit-jacket'],
          locked=True),
+    # Incognito Mode, in the app's own dark theme (the user's captures of it are dark): the incognito
+    # button top right (a light circle, the mode on) and, hanging under it, the "Incognito Chats" card
+    # from the app. The chat behind (her photo relit like a music video) is blurred 8 px, like the
+    # blurred answer on Give Any Prompt, so it reads as a chat but not its details. Icon: Lucide hat-glasses, crown filled, as in
+    # the app. Colours are superbot.gg's dark tokens: bg #000000, card #0d0d0d, raised #181818,
+    # line #262626, fg #ececec, muted #b3b3b3, legal #808080.
+    dict(id='try-incognito-mode', bg=8, head=['Try Incognito Mode'], theme='dark', thumbs=['girl-base'],
+         prompt='Light it like a music video', thought='3s', lead='Here’s your neon shot.',
+         result='edit-neon', incognito=True),
 ]
 
 # Lucide icon paths (24x24 viewBox)
@@ -79,11 +88,15 @@ IC = {
     'chev': '<path d="m9 18 6-6-6-6"/>',
     'dl': '<path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/>',
     'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    # hat-glasses with the crown filled (currentColor = the stroke colour), as the app draws it
+    'incog': ('<path d="M19 11l-2.11-6.657a2 2 0 0 0-2.752-1.148l-1.276.61A2 2 0 0 1 12 4H8.5a2 2 0 0 0-1.925 1.456L5 11Z" '
+              'fill="currentColor"/><path d="M2 11h20"/><path d="M14 18a2 2 0 0 0-4 0"/><circle cx="17" cy="18" r="3"/>'
+              '<circle cx="7" cy="18" r="3"/>'),
 }
 
 
 def svg(name, size, stroke, width=2):
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{stroke}" '
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{stroke}" color="{stroke}" '
             f'stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round">{IC[name]}</svg>')
 
 
@@ -153,11 +166,19 @@ def phone(sc):
     lead = f'<div class="lead">{E(sc["lead"])}</div>' if sc.get('lead') else ''
     today = '<div class="today">Today</div>' if sc.get('today') else ''
     chat_cls = 'chat bottom' if sc.get('anchor') == 'bottom' else 'chat'
+    dark = sc.get('theme') == 'dark'
+    ink, on_ink = ('#ececec', '#000000') if dark else ('#3a3833', '#ffffff')
+    status = STATUS.replace('#141310', '#ffffff') if dark else STATUS
     lock = ''
+    if sc.get('incognito'):
+        chat_cls += ' incog'
+        lock = (f'<span class="incog-btn">{svg("incog", 22, "#000000", 2)}</span>'
+                f'<div class="incog-card"><span class="ic">{svg("incog", 22, "#ececec", 2)}</span>'
+                f'<span class="tx"><b>Incognito Chats</b><i>Chats are not saved in your history</i></span></div>')
     if sc.get('locked'):
         chat_cls += ' locked'
         lock = f'<div class="veil"></div><div class="lock">{svg("lock", 50, "#ffffff", 2)}</div>'
-    return f'''<div class="screen">{STATUS}{lock}
+    return f'''<div class="{"screen dark" if dark else "screen"}">{status}{lock}
 <div class="{chat_cls}">
   {today}{media}
   <div class="u-row"{row_style}><div class="bubble">{E(sc["prompt"])}</div></div>
@@ -168,10 +189,10 @@ def phone(sc):
 <div class="composer">
   <div class="ph">Ask superbot anything</div>
   <div class="row">
-    <span class="cbtn">{svg("plus", 22, "#3a3833", 1.9)}</span>
+    <span class="cbtn">{svg("plus", 22, ink, 1.9)}</span>
     <span class="grow"></span>
-    <span class="cbtn">{svg("mic", 21, "#3a3833", 1.7)}</span>
-    <span class="send">{svg("up", 21, "#ffffff", 2.2)}</span>
+    <span class="cbtn">{svg("mic", 21, ink, 1.7)}</span>
+    <span class="send">{svg("up", 21, on_ink, 2.2)}</span>
   </div>
   <div class="home"></div>
 </div>
@@ -271,6 +292,28 @@ body {{
 .cbtn {{ width: 40px; height: 40px; border-radius: 50%; background: #dfdcd5; display: flex; align-items: center; justify-content: center; }}
 .send {{ width: 58px; height: 40px; border-radius: 9999px; background: #14130e; display: flex; align-items: center; justify-content: center; }}
 .home {{ position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 9999px; background: #000000; }}
+/* superbot.gg dark theme: bg #000000, card #0d0d0d, raised #181818, line #262626, fg #ececec, muted #b3b3b3, legal #808080 */
+.screen.dark {{ background: #000000; color: #ececec; }}
+.dark .status .time {{ color: #ffffff; }}
+.dark .bubble, .dark .asset {{ background: #181818; }}
+.dark .thought {{ color: #b3b3b3; }}
+.dark .composer {{ background: #181818; box-shadow: 0 -1px 0 #262626; }}
+.dark .ph {{ color: #808080; }}
+.dark .cbtn {{ background: #262626; }}
+.dark .send {{ background: #ececec; }}
+.dark .home {{ background: #ffffff; }}
+.chat.incog {{ padding-top: 66px; filter: blur(8px); }}
+.incog-btn {{ position: absolute; right: 20px; top: 60px; width: 40px; height: 40px; border-radius: 50%; background: #e9e9e9;
+  display: flex; align-items: center; justify-content: center; z-index: 3; }}
+.incog-card {{ position: absolute; right: 12px; top: 112px; display: flex; align-items: center; gap: 12px; padding: 14px 18px 14px 14px;
+  border-radius: 16px; background: #0d0d0d; box-shadow: inset 0 0 0 1px #262626, 0 14px 36px rgba(0,0,0,.5); z-index: 3; }}
+.incog-card::before {{ content: ""; position: absolute; right: 22px; top: -6px; width: 12px; height: 12px; background: #0d0d0d;
+  border-left: 1px solid #262626; border-top: 1px solid #262626; transform: rotate(45deg); }}
+.incog-card .ic {{ flex: none; width: 44px; height: 44px; border-radius: 50%; background: #181818; box-shadow: inset 0 0 0 1px #262626;
+  display: flex; align-items: center; justify-content: center; }}
+.incog-card .tx {{ display: flex; flex-direction: column; gap: 3px; }}
+.incog-card b {{ font-weight: 500; font-size: 17px; line-height: 22px; color: #ececec; }}
+.incog-card i {{ font-style: normal; font-size: 15px; line-height: 20px; color: #b3b3b3; white-space: nowrap; }}
 '''
 
 
