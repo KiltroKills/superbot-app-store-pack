@@ -30,7 +30,7 @@ SCREENS = [
     # poster. card_h 294 ends the card where the old 460 one did (649 pt), clear of the composer.
     dict(id='generate-any-video', bg=4, head=['Generate Any Video'], thumbs=['pose-girl', 'pose-ref'],
          thumb_edge=['pose-ref'],
-         prompt='Make her dance in this pose', thought='6s', lead='Here’s her dance video.',
+         prompt='Put her in this pose in a video', thought='6s', lead='Here’s her dance video.',
          result='pose-dance-poster', card_h=294, duration='0:06'),
     # A conspiracy-theory prompt that stays clear of Apple's rules: nothing political (Apple Ads 3.15),
     # 4+ (2.3.8), accuses no real person (1.1.1), and the answer is true (1.1.6). Facts checked

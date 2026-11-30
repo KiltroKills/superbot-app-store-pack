@@ -29,7 +29,7 @@ black, purple, pink and blue gradient, in superbot's light mobile chat UI.
 | Order | File | Headline | Chat |
 |---|---|---|---|
 | 1 | `edit-any-image.png` | Edit Any Image | Her photo + a reference face, "Replace her face with this face", "Face swapped." and the result |
-| 2 | `generate-any-video.png` | Generate Any Video | Her photo + a mannequin pose reference, "Make her dance in this pose", "Here's her dance video." and a video card whose poster is her in that pose (play button, 0:06) |
+| 2 | `generate-any-video.png` | Generate Any Video | Her photo + a mannequin pose reference, "Put her in this pose in a video", "Here's her dance video." and a video card whose poster is her in that pose (play button, 0:06) |
 | 3 | `give-any-prompt.png` | Give Any Prompt | "What’s really going on at Area 51?", then a sourced answer, **blurred** (only the prompt and "Thought 9s" are readable) |
 | 4 | `create-any-audio.png` | Create Any Audio | "Talk to me a bit", then a compact voice memo player (play button, real waveform, 0:12) and its transcript |
 | 5 | `keep-the-privacy.png` | Keep The Privacy | The phone with a lock on it: a chat with a grid of six other creations (neon, Paris, pink hair, the dancer, anime, leather jacket) heavily blurred under a black lock badge; status bar and composer stay sharp |
