@@ -132,6 +132,26 @@ people in the images are AI-generated. X shows "Doesn't follow our Quality Polic
 earlier faceswap ad that delivers normally. The v1 release zip was built before the X ads and does not include
 `x-ads/`; the images are in this repository.
 
+## Ezo Labs X ads: Try Incognito Mode
+
+Two more ads with `x-ads/try-incognito-mode-1080x1920.png`, in the Ezo Labs X ads account (`18ce55wycl4`, posted as
+@EzoLabsInc), launched 2026-12-01, $10/day each, both Active at launch. Post text on both: "Incognito AI: try
+Incognito Mode on superbot." (no claims beyond the image). X's new pre-launch Grok image review passed both
+("Your images look good"). "Made with AI" is off: the image is a rendered app screen with no AI-generated people.
+
+| Ad | Campaign | Ad group | Post ID |
+|---|---|---|---|
+| App Store (iOS app card, CTA Install) | 43217804 "superbot Incognito AI — App Store (iOS) — US 18+ [ezo-incog]" (App installs) | Try Incognito Mode — Incognito AI — iOS app — US 18+ [ezo-incog-app] | 2127655176131789111 |
+| Website (card headline "Incognito AI") | 43217826 "superbot Incognito AI — Website — US 18+ [ezo-incog]" (Website traffic) | Try Incognito Mode — Incognito AI — website — US 18+ [ezo-incog-web] | 2127655920507462059 |
+
+Settings copied from the reference ad group (no interests or keywords, Optimize targeting on): US, any gender,
+18 and up, Auto bid, all placements, Standard pacing. App ad: superbot.gg (iOS, 6812126412), iOS devices, goal App
+clicks. Website ad: all devices, goal Link clicks, pay per impression, to `superbot.gg/` with X's URL tracking,
+which sends clicks to
+`https://superbot.gg/?utm_source=x&utm_medium=paid_social&utm_campaign=ezolabs_incognito&utm_content=try_incognito_mode`
+(`utm_campaign=ezolabs_incognito` tells these visitors apart from the superbot account's `app_store_pack` ads).
+The app card takes only the store ID, so the App Store ad carries no tracking link.
+
 ## How it is built
 
 - The phone UI is HTML laid out in iOS points (393x852) and scaled 2.407x, using the app's own values read
