@@ -66,9 +66,9 @@ SCREENS = [
     # The phone with a lock on it: a chat of other creations (a 2-column grid of six images that runs
     # under the composer) blurred heavily, a lock badge in the app's black over it; status bar and
     # composer stay sharp so it is still visibly superbot.
-    # Headline "Private Media" (was "Keep The Privacy", renamed by the user; the live X ad image
-    # x-ads/keep-the-privacy-1080x1920.png keeps the old title).
-    dict(id='private-media', bg=7, head=['Private Media'], thumbs=[],
+    # Headline "Your Eyes Only" (was "Keep The Privacy", then "Private Media", both renamed by the user;
+    # the live X ad image x-ads/keep-the-privacy-1080x1920.png keeps the first title).
+    dict(id='your-eyes-only', bg=7, head=['Your Eyes Only'], thumbs=[],
          prompt='Make me a few more looks', thought='5s', lead='Here are six more.',
          grid=['edit-neon', 'edit-paris', 'edit-pinkhair', 'dance-poster', 'edit-anime', 'edit-jacket'],
          locked=True),
@@ -321,7 +321,7 @@ body {{
 .chat.incog {{ padding-top: 66px; filter: blur(8px); }}
 .incog-btn {{ position: absolute; right: 20px; top: 60px; width: 40px; height: 40px; border-radius: 50%; background: #e9e9e9;
   display: flex; align-items: center; justify-content: center; z-index: 3; }}
-/* centred where Private Media's lock sits: the middle of the chat area (54 to 675 pt) */
+/* centred where Your Eyes Only's lock sits: the middle of the chat area (54 to 675 pt) */
 .incog-card {{ position: absolute; left: 50%; top: 364px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px;
   padding: 14px 24px 14px 14px; border-radius: 16px; background: #0d0d0d; box-shadow: inset 0 0 0 1px #262626, 0 14px 36px rgba(0,0,0,.6);
   z-index: 3; }}
