@@ -40,9 +40,9 @@ SCREENS = [
     # all, only counts and next steps, so no PII appears in the creative even unblurred. Apple: 4+, true
     # to what superbot does (it browses the web), no other app named.
     dict(id='give-any-prompt', bg=5, head=['Give Any Prompt'], thumbs=[],
-         # bubble_max: the width (pt) that wraps it evenly, "Check if my personal / info leaked online",
-         # with the bubble hugging its text (text-wrap: balance would leave the box full width)
-         prompt='Check if my personal info leaked online', bubble_max=186, thought='14s',
+         # one_line: the user wants the prompt unwrapped; at 17 pt it is ~306 pt with padding, so the
+         # bubble drops the 85% cap and uses up to the full 345 pt column
+         prompt='Check if my personal info leaked online', one_line=True, thought='14s',
          lead='Some of it is out there. Here’s what I found.',
          body=['I checked public data breach lists, search results and people-search sites.',
                ['Your email shows up in <b>3</b> known data breaches, 2 of them with passwords.',
@@ -193,7 +193,7 @@ def phone(sc):
     return f'''<div class="{"screen dark" if dark else "screen"}">{status}{lock}
 <div class="{chat_cls}">
   {today}{media}
-  <div class="u-row"{row_style}><div class="bubble"{f' style="max-width:{sc["bubble_max"]}px"' if sc.get("bubble_max") else ""}>{E(sc["prompt"])}</div></div>
+  <div class="u-row"{row_style}><div class="bubble"{' style="max-width:none;white-space:nowrap"' if sc.get("one_line") else ""}>{E(sc["prompt"])}</div></div>
   <div class="thought">Thought {E(sc["thought"])}{svg("chev", 15, "#5f5b52", 2)}</div>
   <div class="{"answer blurred" if sc.get("blur") else "answer"}">{lead}{memo}
   {text}{asset}</div>
