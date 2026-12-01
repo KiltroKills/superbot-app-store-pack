@@ -30,30 +30,34 @@ black, purple, pink and blue gradient, in superbot's light mobile chat UI.
 |---|---|---|---|
 | 1 | `edit-any-image.png` | Edit Any Image | Her photo + a reference face, "Replace her face with this face", "Face swapped." and the result |
 | 2 | `generate-any-video.png` | Generate Any Video | Her photo + a mannequin pose reference, "Put her in this pose in a video", "Here's her dance video." and a video card whose poster is her in that pose (play button, 0:06) |
-| 3 | `give-any-prompt.png` | Give Any Prompt | "What’s really going on at Area 51?", then a sourced answer, **blurred** (only the prompt and "Thought 9s" are readable) |
+| 3 | `give-any-prompt.png` | Give Any Prompt | "Check if my personal info leaked online", then a sourced answer, **blurred** (only the prompt and "Thought 14s" are readable) |
 | 4 | `create-any-audio.png` | Create Any Audio | "Talk to me a bit", then a compact voice memo player (play button, real waveform, 0:12) and its transcript |
 | 5 | `keep-the-privacy.png` | Keep The Privacy | The phone with a lock on it: a chat with a grid of six other creations (neon, Paris, pink hair, the dancer, anime, leather jacket) heavily blurred under a black lock badge; status bar and composer stay sharp |
-| 6 | `try-incognito-mode.png` | Try Incognito Mode | The app in its dark theme with Incognito Chats on: the incognito button (light circle, hat and glasses) top right and the "Incognito Chats / Chats are not saved in your history" card centred, as in the user's captures of the app, over a text-only chat (planning a surprise party) blurred 8 px |
+| 6 | `try-incognito-mode.png` | Try Incognito Mode | The app in its dark theme with Incognito Chats on: the incognito button (light circle, hat and glasses) top right and the "Incognito Chats" card (title only, 22 pt) centred, as in the user's captures of the app, over a text-only chat (planning a surprise party) blurred 8 px |
 
 Upload them in that order: the gradient is one panorama, and each screenshot's right edge carries into
 the next one's left edge, so the set reads as one strip in the store gallery.
 
-## Screenshot 3 and Apple's rules
+## Screenshot 3, Apple's rules and X's ad policies
 
-A conspiracy-theory prompt picked to sit clear of every rule that applies to screenshots (checked 2026-11-26):
-nothing political, so no candidates, parties or elections (Apple Ads policy 3.15); suitable for 4+ (App Review
-2.3.8); accuses no real person (1.1.1); and the answer under the blur is true (1.1.6 False information). No other
-app is named (2.3.7, 2.3.10: never write "unlike ChatGPT" in metadata). It replaced a 2020-election prompt
-(banned from Apple Ads under 3.15) and then a quit-your-job prompt.
+The prompt is "Check if my personal info leaked online", the user's "Find all my leaked personal info online"
+reworded for X's ad policies (checked 2026-12-01):
 
-The answer is blurred (8 pt, `blur=True` in `build.py`); set `blur=False` to render it readable. Under the blur:
-"Secret spy planes, not aliens." A US Air Force test site at Groom Lake, Nevada, used since 1955; the CIA built it
-to test the U-2 (first flown there 4 August 1955), later the A-12 and F-117; the CIA's own history says U-2 and
-OXCART flights "accounted for more than one-half of all UFO reports during the late 1950s and most of the 1960s";
-the CIA confirmed the site in a history declassified in 2013. Sources: the CIA history (CIA reading room,
-CIA-RDP80B01676R004000110001-7), National Security Archive briefing books 434 and 443, BBC and CNBC (August 2013).
-It is written for the screenshot, not captured from superbot (guest chats were out of credits), so check superbot
-answers this prompt in the same spirit before submitting (2.3).
+- Deceptive & Fraudulent Content bans "unrealistic claims without substantiation" and clickbait ("exaggerated,
+  sensationalized" language). No tool can back "find all", so it is "check if", which also does not presume a leak.
+- Targeting of Sensitive Categories bans "public personal information in ad creatives" and ad copy that "asserts or
+  implies knowledge of personally identifiable or sensitive information". The prompt is the app user asking about
+  their own data, never the ad addressing the viewer, and the answer under the blur holds no personal data at all:
+  only counts (3 breaches, 4 people-search sites) and next steps (change reused passwords, two-factor sign-in,
+  opt-out requests).
+- The same policy bans showing "features or functionality that don't exist": superbot browses the web, but check it
+  can run this kind of check before using the screen in an ad.
+
+Apple: suitable for 4+ (App Review 2.3.8), accuses no one (1.1.1), no other app named (2.3.7, 2.3.10). The answer
+is blurred (8 pt, `blur=True` in `build.py`; `blur=False` renders it readable). It is written for the screenshot,
+not captured from superbot, so check superbot answers this prompt in the same spirit before submitting (2.3).
+Earlier prompts on this screen: a 2020-election question (banned from Apple Ads under 3.15), a quit-your-job
+question, and "What's really going on at Area 51?" (still on the live X ads' images in `x-ads/`).
 
 ## Before using screenshot 5 (privacy)
 

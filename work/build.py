@@ -32,24 +32,25 @@ SCREENS = [
          thumb_edge=['pose-ref'],
          prompt='Put her in this pose in a video', thought='6s', lead='Here’s her dance video.',
          result='pose-dance-poster', card_h=294, duration='0:06'),
-    # A conspiracy-theory prompt that stays clear of Apple's rules: nothing political (Apple Ads 3.15),
-    # 4+ (2.3.8), accuses no real person (1.1.1), and the answer is true (1.1.6). Facts checked
-    # 2026-11-26: first U-2 flight at Groom Lake 1955-08-04 (CIA history via CNBC / National Security
-    # Archive); A-12 OXCART and F-117 tested there; CIA history: "U-2 and later OXCART flights accounted
-    # for more than one-half of all UFO reports during the late 1950s and most of the 1960s" (CIA
-    # reading room); CIA confirmed the site in a history declassified in 2013 (BBC, NSArchive).
+    # A personal-privacy prompt the user asked for ("Find all my leaked personal info online"), worded to
+    # pass X's ad policies (checked 2026-12-01): no "all" (Deceptive & Fraudulent Content bans unrealistic
+    # or unsubstantiated claims and sensational clickbait), it does not presume a leak, and it is the app
+    # user asking about their own data, so the ad never implies knowledge of the viewer's personal
+    # information (Targeting of Sensitive Categories). The answer under the blur holds no personal data at
+    # all, only counts and next steps, so no PII appears in the creative even unblurred. Apple: 4+, true
+    # to what superbot does (it browses the web), no other app named.
     dict(id='give-any-prompt', bg=5, head=['Give Any Prompt'], thumbs=[],
-         prompt='What’s really going on at Area 51?', thought='9s',
-         lead='Secret spy planes, not aliens.',
-         body=['It’s a remote US Air Force test site at Groom Lake, Nevada, where secret aircraft have '
-               'flown since <b>1955</b>.',
-               ['The CIA built it to test the <b>U-2</b> spy plane, first flown there in August 1955.',
-                'Later came the A-12 and the F-117 stealth fighter.',
-                'The CIA’s own history says those flights made up <b>over half</b> of UFO reports in the '
-                'late 1950s and 1960s.',
-                'The CIA confirmed the site in a history declassified in <b>2013</b>.'],
-               'No evidence of alien craft has ever turned up there.'],
-         sources=['cia.gov', 'nsarchive.gwu.edu', '+3'],
+         # bubble_max: the width (pt) that wraps it evenly, "Check if my personal / info leaked online",
+         # with the bubble hugging its text (text-wrap: balance would leave the box full width)
+         prompt='Check if my personal info leaked online', bubble_max=186, thought='14s',
+         lead='Some of it is out there. Here’s what I found.',
+         body=['I checked public data breach lists, search results and people-search sites.',
+               ['Your email shows up in <b>3</b> known data breaches, 2 of them with passwords.',
+                'Your name and city are listed on <b>4</b> people-search sites, each with an opt-out form.',
+                'Nothing turned up for your phone number.'],
+               'Change any reused passwords and turn on two-factor sign-in. Want me to draft the opt-out '
+               'requests?'],
+         sources=['haveibeenpwned.com', 'google.com', '+4'],
          # The user asked for the answer blurred: the prompt and "Thought" row stay sharp, the reply
          # (lead line, body, bullets, source pills) reads only as shape.
          blur=True),
@@ -70,7 +71,8 @@ SCREENS = [
          grid=['edit-neon', 'edit-paris', 'edit-pinkhair', 'dance-poster', 'edit-anime', 'edit-jacket'],
          locked=True),
     # Incognito Mode, in the app's own dark theme (the user's captures of it are dark): the incognito
-    # button top right (a light circle, the mode on) and the app's "Incognito Chats" card centred over
+    # button top right (a light circle, the mode on) and the app's "Incognito Chats" card (title only, at
+    # 22 pt: the user removed the "Chats are not saved in your history" subtext) centred over
     # a text-only chat (the user asked for text, not images, behind it), blurred 8 px like the answer
     # on Give Any Prompt so it reads as a chat but not its words. Icon: Lucide hat-glasses, crown
     # filled, as in the app. Colours are superbot.gg's dark tokens: bg #000000, card #0d0d0d,
@@ -183,15 +185,15 @@ def phone(sc):
     if sc.get('incognito'):
         chat_cls += ' incog'
         lock = (f'<span class="incog-btn">{svg("incog", 22, "#000000", 2)}</span>'
-                f'<div class="incog-card"><span class="ic">{svg("incog", 22, "#ececec", 2)}</span>'
-                f'<span class="tx"><b>Incognito Chats</b><i>Chats are not saved in your history</i></span></div>')
+                f'<div class="incog-card"><span class="ic">{svg("incog", 26, "#ececec", 2)}</span>'
+                f'<span class="tx"><b>Incognito Chats</b></span></div>')
     if sc.get('locked'):
         chat_cls += ' locked'
         lock = f'<div class="veil"></div><div class="lock">{svg("lock", 50, "#ffffff", 2)}</div>'
     return f'''<div class="{"screen dark" if dark else "screen"}">{status}{lock}
 <div class="{chat_cls}">
   {today}{media}
-  <div class="u-row"{row_style}><div class="bubble">{E(sc["prompt"])}</div></div>
+  <div class="u-row"{row_style}><div class="bubble"{f' style="max-width:{sc["bubble_max"]}px"' if sc.get("bubble_max") else ""}>{E(sc["prompt"])}</div></div>
   <div class="thought">Thought {E(sc["thought"])}{svg("chev", 15, "#5f5b52", 2)}</div>
   <div class="{"answer blurred" if sc.get("blur") else "answer"}">{lead}{memo}
   {text}{asset}</div>
@@ -319,13 +321,13 @@ body {{
   display: flex; align-items: center; justify-content: center; z-index: 3; }}
 /* centred where Keep The Privacy's lock sits: the middle of the chat area (54 to 675 pt) */
 .incog-card {{ position: absolute; left: 50%; top: 364px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px;
-  padding: 14px 18px 14px 14px; border-radius: 16px; background: #0d0d0d; box-shadow: inset 0 0 0 1px #262626, 0 14px 36px rgba(0,0,0,.6);
+  padding: 14px 24px 14px 14px; border-radius: 16px; background: #0d0d0d; box-shadow: inset 0 0 0 1px #262626, 0 14px 36px rgba(0,0,0,.6);
   z-index: 3; }}
-.incog-card .ic {{ flex: none; width: 44px; height: 44px; border-radius: 50%; background: #181818; box-shadow: inset 0 0 0 1px #262626;
+.incog-card .ic {{ flex: none; width: 52px; height: 52px; border-radius: 50%; background: #181818; box-shadow: inset 0 0 0 1px #262626;
   display: flex; align-items: center; justify-content: center; }}
 .incog-card .tx {{ display: flex; flex-direction: column; gap: 3px; }}
-.incog-card b {{ font-weight: 500; font-size: 17px; line-height: 22px; color: #ececec; }}
-.incog-card i {{ font-style: normal; font-size: 15px; line-height: 20px; color: #b3b3b3; white-space: nowrap; }}
+/* the title alone, larger (the user dropped the subtext): 22 pt medium, the app's title weight */
+.incog-card b {{ font-weight: 500; font-size: 22px; line-height: 28px; letter-spacing: -.2px; color: #ececec; white-space: nowrap; }}
 '''
 
 
