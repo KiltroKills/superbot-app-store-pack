@@ -159,7 +159,7 @@ The app card takes only the store ID, so the App Store ad carries no tracking li
 
 Six independent reviewers, a fresh one each round, checked both ads against X's current ads policies and the
 landing pages; each round's ad-controlled failures were fixed before the next. Round 6 passed every ad-controlled
-front. The passing version, to replace both live ads:
+front. The passing version (round 7 below narrowed it to the App Store ad):
 
 - Image: `x-ads/try-incognito-mode-1080x1920.png`, re-rendered for X only (`work/x_ads_9x16.py`): the chat behind
   the "Incognito Chats" card is sharp and dimmed instead of blurred (a heavy blur read as blurred-NSFW marketing and
@@ -185,6 +185,23 @@ website version stays off unless it moves to a non-privacy theme.
 Risks outside the ads' control: the App Store listing (18+ rating, "unrestricted/unfiltered" reviews, face-swap
 screenshots), the homepage one click from `/download`, a privacy notice that documents incognito only for API keys,
 and the Black Friday banner ending 2026-12-01 11:59 PM PT.
+
+### Reviewed App Store ad in place (2026-12-01 18:19 UTC)
+
+Chrome's X login was off Ezo Labs from about 09:00 to 18:00 UTC (Ads Manager answered HTTP 403). When it came
+back, campaign 43217804 had been **paused by hand** (no agent chat records doing it) and the halted website
+campaign 43217826 was gone from the account's Current and Archived lists. The pause was left as it is. The
+reviewed ad was added to the paused campaign and the old ad switched off, so resuming the campaign runs only the
+reviewed version:
+
+| Ad | Post ID | Ad switch | Status at 18:19 UTC | Spend / impressions / app clicks |
+|---|---|---|---|---|
+| Incognito Chat — App Store app ad [ezo-incog-app-v2]: "Get superbot and start an Incognito Chat: it stays out of your history.", reviewed image, Made with AI off | 2127829920772702709 | On | Campaign paused (Grok image review: "Your images look good") | none yet |
+| Try Incognito Mode — Incognito AI app ad [ezo-incog-app]: "Incognito AI: try Incognito Mode on superbot." | 2127655176131789111 | Off | Paused | $7.33 / 4,100 / 5 (CTR 0.12%, $1.47 per click) |
+
+Campaign settings are unchanged ($10/day, App clicks, Auto bid, iOS, US, 18 and up, Optimize targeting on). X's
+own review of the new ad happens on delivery, so check its status for a halt after resuming; if it is halted,
+switch the old ad back on.
 
 ## How it is built
 
