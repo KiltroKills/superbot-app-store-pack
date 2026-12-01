@@ -135,14 +135,16 @@ earlier faceswap ad that delivers normally. The v1 release zip was built before 
 ## Ezo Labs X ads: Try Incognito Mode
 
 Two more ads with `x-ads/try-incognito-mode-1080x1920.png`, in the Ezo Labs X ads account (`18ce55wycl4`, posted as
-@EzoLabsInc), launched 2026-12-01, $10/day each, both Active at launch. Post text on both: "Incognito AI: try
+@EzoLabsInc), launched 2026-12-01, $10/day each. Within minutes X halted the website ad for "Adult Content"
+while the App Store ad, same image and text, stayed Active, so the flag points at the superbot.gg landing page
+rather than the creative; it was left halted, not appealed or edited (an appeal re-reviews the same landing page). Post text on both: "Incognito AI: try
 Incognito Mode on superbot." (no claims beyond the image). X's new pre-launch Grok image review passed both
 ("Your images look good"). "Made with AI" is off: the image is a rendered app screen with no AI-generated people.
 
 | Ad | Campaign | Ad group | Post ID |
 |---|---|---|---|
 | App Store (iOS app card, CTA Install) | 43217804 "superbot Incognito AI — App Store (iOS) — US 18+ [ezo-incog]" (App installs) | Try Incognito Mode — Incognito AI — iOS app — US 18+ [ezo-incog-app] | 2127655176131789111 |
-| Website (card headline "Incognito AI") | 43217826 "superbot Incognito AI — Website — US 18+ [ezo-incog]" (Website traffic) | Try Incognito Mode — Incognito AI — website — US 18+ [ezo-incog-web] | 2127655920507462059 |
+| Website (card headline "Incognito AI"), **halted: Adult Content** | 43217826 "superbot Incognito AI — Website — US 18+ [ezo-incog]" (Website traffic) | Try Incognito Mode — Incognito AI — website — US 18+ [ezo-incog-web] | 2127655920507462059 |
 
 Settings copied from the reference ad group (no interests or keywords, Optimize targeting on): US, any gender,
 18 and up, Auto bid, all placements, Standard pacing. App ad: superbot.gg (iOS, 6812126412), iOS devices, goal App
