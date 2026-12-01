@@ -14,7 +14,9 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 E = html.escape
 
 W, H = 1290, 2796           # App Store 6.9" portrait
-N = 9                       # slices in the panorama (the pack uses slices 3 to 8)
+# slices in the panorama (the pack uses slices 3 to 8); x_ads_9x16.py asks for one spare slice so its wider
+# canvas keeps the gradient going past the last screen's right edge
+N = int(os.environ.get('SB_PANORAMA_SLICES', '9'))
 ZOOM = 2.407                # px per iOS point inside the phone
 SCREEN_W, SCREEN_H = 393, 852
 

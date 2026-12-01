@@ -79,7 +79,8 @@ in App Store Connect back it up before submitting.
 - `video/pose-dance-video.mp4`: the real 6 s, 1440x1440, 24 fps clip the video screen shows (no audio). It opens
   in the pose from `pose-ref.png`, dances, and lands back in it.
 - `contact.png`: all six side by side.
-- `x-ads/`: the five screens as 9:16 X ad images (see X ads below).
+- `x-ads/`: the screens as 9:16 X ad images (see X ads below): the first five under their original names, as the
+  live superbot ads use them, and `try-incognito-mode-1080x1920.png` for the Ezo Labs account's incognito ads.
 - `work/`: the renderers (`build.py` for the screenshots, `header.py` for the header) and their inputs in `work/src/`.
   Reference captures and scratch stay out of the repository (see `.gitignore`).
 

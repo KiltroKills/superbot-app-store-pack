@@ -1,4 +1,4 @@
-"""Render the five screenshots as 9:16 X ad images (1080x1920), from the same build.py.
+"""Render the screenshots as 9:16 X ad images (1080x1920), from the same build.py.
 
 X image app cards and website cards take 1:1, 1.91:1, 16:9, 9:16, 4:5 and 2:3 (help.x.com creative specs,
 read 2026-11-27); the App Store screenshots are 9:19.5, so they are re-rendered on a 9:16 canvas: the same
@@ -12,6 +12,9 @@ from PIL import Image
 
 work, out = sys.argv[1], sys.argv[2]
 sys.path.insert(0, work)
+# One spare gradient slice past the last screen: the 9:16 canvas is 285 px wider than a screenshot, and without
+# it the last screen's ad ends in a flat black strip on the right.
+os.environ['SB_PANORAMA_SLICES'] = '10'
 import build  # noqa: E402
 
 CW, CH = 1575, 2800
