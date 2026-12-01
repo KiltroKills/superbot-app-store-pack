@@ -136,8 +136,9 @@ earlier faceswap ad that delivers normally. The v1 release zip was built before 
 
 Two more ads with `x-ads/try-incognito-mode-1080x1920.png`, in the Ezo Labs X ads account (`18ce55wycl4`, posted as
 @EzoLabsInc), launched 2026-12-01, $10/day each. Within minutes X halted the website ad for "Adult Content"
-while the App Store ad, same image and text, stayed Active, so the flag points at the superbot.gg landing page
-rather than the creative; it was left halted, not appealed or edited (an appeal re-reviews the same landing page). Post text on both: "Incognito AI: try
+while the App Store ad, same image and text, stayed Active. It was left halted, not appealed. The homepage alone
+does not explain it: four non-privacy superbot website ads to the same homepage were approved, while both
+privacy-themed website ads (this one and superbot's "Keep The Privacy") were halted (see the review loop below). Post text on both: "Incognito AI: try
 Incognito Mode on superbot." (no claims beyond the image). X's new pre-launch Grok image review passed both
 ("Your images look good"). "Made with AI" is off: the image is a rendered app screen with no AI-generated people.
 
@@ -167,10 +168,19 @@ front. The passing version, to replace both live ads:
 - Post text (both): "Get superbot and start an Incognito Chat: it stays out of your history." It is the app's own
   promise ("Chats are not saved in your history", on iOS and on the web app's `thread-incognito` toggle); never
   widen it to "private" or "anonymous", which the privacy notice does not support.
-- Website ad: headline "Download superbot", destination `https://superbot.gg/download` with the same UTM tags. The
-  homepage's "Unrestricted AI" title is the likely cause of the "Adult Content" halt; `/download` carries none of it.
-- Optimized targeting stays on: X applies demographic targeting (age) before optimizing ("we apply any demographic
-  targeting ... to determine who is eligible", Optimized Targeting help page, 11/20/2026).
+- Website ad: headline "Download superbot", destination `https://superbot.gg/download` with the same UTM tags.
+- Optimized targeting stays on. Its help page (11/20/2026) says "we apply any demographic targeting ... to determine
+  who is eligible" but leaves age off its list of always-respected criteria, so 18+ is likely applied, not
+  guaranteed.
+
+Calibration and round 7 (after an outside audit): X's record for this group is 4 of 4 non-privacy website cards to
+the superbot.gg homepage approved, 2 of 2 privacy-themed website cards halted ("Keep The Privacy": Deceptive &
+Fraudulent Content; "Incognito AI": Adult Content), and both of their App Store twins Active. A blind reviewer given
+the halted "Keep The Privacy" website ad rated it FAIL (Deceptive, Quality and Adult risks) though it guessed X would
+approve it, so only a risk-free PASS counts. Round 7, given that record: the App Store ad passes every ad-controlled
+front; the website ad fails (Adult and Deceptive risks) because it keeps the privacy and concealment theme, the most
+likely trigger (about 60% confidence; small sample). So the incognito theme runs only as the App Store ad; the
+website version stays off unless it moves to a non-privacy theme.
 
 Risks outside the ads' control: the App Store listing (18+ rating, "unrestricted/unfiltered" reviews, face-swap
 screenshots), the homepage one click from `/download`, a privacy notice that documents incognito only for API keys,
