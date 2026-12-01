@@ -27,6 +27,21 @@ for sc in build.SCREENS:
     html = html.replace(f'body {{ background-position: {-i * build.W}px 0; }}',
                         f'body {{ background-position: {-i * build.W + (CW - build.W) // 2}px 0; }}')
     assert f'width: {CW}px' in html and f'left: {(CW - 1002) // 2}px' in html, sc['id']
+    if sc.get('incognito'):
+        # X ad only (the App Store screenshot keeps its blur): an independent X-policy review read a heavy blur next to
+        # "Incognito Chats" as possible blurred-NSFW marketing and "blurry/indecipherable" (Quality policy), so the ad
+        # shows the same benign chat sharp and dimmed behind the card instead.
+        old = '.chat.incog { padding-top: 66px; filter: blur(8px); }'
+        assert old in html, 'incognito blur rule moved'
+        html = html.replace(old, '.chat.incog { padding-top: 66px; opacity: .72; }')
+        # and a gap in the chat where the card sits (centred at 364 pt), so the card covers no line of text
+        first = '<p class="body">Keep it small and close to home, so nothing looks out of place.</p>'
+        assert first in html, 'incognito chat text moved'
+        html = html.replace(first, first + '<div style="height:96px"></div>')
+        # end the chat above the composer: no half-hidden last line (Quality: text must not be cut off)
+        cut = html.index('<p class="body">On the day:</p>')
+        end = html.index('</div>', html.index('Want me to write the invite message?'))
+        html = html[:cut] + html[end:]
     hp = os.path.join(work, f'x9x16-{sc["id"]}.html')
     open(hp, 'w').write(html)
     raw = os.path.join(out, f'{sc["id"]}-raw.png')

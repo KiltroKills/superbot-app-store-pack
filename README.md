@@ -154,6 +154,28 @@ which sends clicks to
 (`utm_campaign=ezolabs_incognito` tells these visitors apart from the superbot account's `app_store_pack` ads).
 The app card takes only the store ID, so the App Store ad carries no tracking link.
 
+### X policy review loop (2026-12-01)
+
+Six independent reviewers, a fresh one each round, checked both ads against X's current ads policies and the
+landing pages; each round's ad-controlled failures were fixed before the next. Round 6 passed every ad-controlled
+front. The passing version, to replace both live ads:
+
+- Image: `x-ads/try-incognito-mode-1080x1920.png`, re-rendered for X only (`work/x_ads_9x16.py`): the chat behind
+  the "Incognito Chats" card is sharp and dimmed instead of blurred (a heavy blur read as blurred-NSFW marketing and
+  "indecipherable"), the card sits in a gap so it covers no text, and the chat ends above the composer. The App
+  Store screenshot keeps its blur.
+- Post text (both): "Get superbot and start an Incognito Chat: it stays out of your history." It is the app's own
+  promise ("Chats are not saved in your history", on iOS and on the web app's `thread-incognito` toggle); never
+  widen it to "private" or "anonymous", which the privacy notice does not support.
+- Website ad: headline "Download superbot", destination `https://superbot.gg/download` with the same UTM tags. The
+  homepage's "Unrestricted AI" title is the likely cause of the "Adult Content" halt; `/download` carries none of it.
+- Optimized targeting stays on: X applies demographic targeting (age) before optimizing ("we apply any demographic
+  targeting ... to determine who is eligible", Optimized Targeting help page, 11/20/2026).
+
+Risks outside the ads' control: the App Store listing (18+ rating, "unrestricted/unfiltered" reviews, face-swap
+screenshots), the homepage one click from `/download`, a privacy notice that documents incognito only for API keys,
+and the Black Friday banner ending 2026-12-01 11:59 PM PT.
+
 ## How it is built
 
 - The phone UI is HTML laid out in iOS points (393x852) and scaled 2.407x, using the app's own values read
