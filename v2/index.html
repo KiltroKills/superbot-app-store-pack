@@ -222,7 +222,7 @@
 
 <script>
   // Bump V whenever renders change, so a normal reload fetches them instead of a cached copy.
-  const V = '2026-12-07b';
+  const V = '2026-12-07c';
   const SHOTS = [
     { id: 'swap-any-face', h: 'Swap Any Face', p: 'Her photo + a nightclub photo, “Put my face on this”' },
     { id: 'pose-any-photo', h: 'Pose Any Photo', p: 'Her photo + a mannequin sketch, “Pose her like this”' },
@@ -233,7 +233,7 @@
   // Alternates: a drop-in for one screen (same headline, same slice of the background), shown after the set and
   // numbered after the screen it replaces; never in the store preview strip.
   const ALTS = [
-    { id: 'swap-any-face-blonde', of: 0, h: 'Swap Any Face', p: 'Alternate: her photo + a freckled woman’s boat selfie, “Put my face on this”' },
+    { id: 'swap-any-face-blonde', of: 0, h: 'Swap Any Face', p: 'Alternate: her photo + a brunette’s boat selfie, “Put my face on this”' },
   ];
   const SIZES = [
     { dir: 'iphone-6.3in-1206x2622', label: '6.3"  1206 × 2622', req: true },
@@ -245,11 +245,11 @@
     'face': 'Her photo (uploaded)', 'swap-target': 'Nightclub photo (uploaded)', 'swap-result': 'Face swap',
     'pose-sketch': 'Pose sketch (uploaded)', 'pose-result': 'Posed photo', 'dance-poster': 'Dance video, poster frame',
     'look-result': 'Leather jacket and red lipstick',
-    'blonde-face': 'Alternate 01: her photo (uploaded)', 'freckles-target': 'Alternate 01: boat selfie (uploaded)',
+    'blonde-face': 'Alternate 01: her photo (uploaded)', 'brunette-target': 'Alternate 01: boat selfie (uploaded)',
     'blonde-swap-result': 'Alternate 01: face swap',
   };
   const ORDER = ['face', 'swap-target', 'swap-result', 'pose-sketch', 'pose-result', 'dance-poster', 'look-result',
-    'blonde-face', 'freckles-target', 'blonde-swap-result'];
+    'blonde-face', 'brunette-target', 'blonde-swap-result'];
   const mb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
   let sizes = {};
 

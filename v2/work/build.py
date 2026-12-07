@@ -64,11 +64,12 @@ SCREENS = [
 # so it can be uploaded in that screen's place without breaking the strip. Rendered and exported with the set, never
 # in the contact sheet.
 ALTS = [
-    # Swap Any Face, alternate: a blonde woman's studio headshot (slim oval face, high cheekbones, clear skin) and a
-    # freckled dirty-blonde woman's boat selfie (a round, full face: a distinctly different build). The result is a
+    # Swap Any Face, alternate: a freckled blonde woman's studio headshot (long, narrow, heart-shaped face, pointed
+    # chin, pale blue eyes, fair skin) and a brunette's boat selfie (olive skin, dark eyes, heavy brows, broad nose,
+    # full lips: a plainly different face). The result is a
     # photo regenerated whole of the blonde woman in that scene and pose, not her face pasted onto the selfie.
     dict(id='swap-any-face-blonde', slice=0, head='Swap Any Face', sub='Two photos. One sentence.',
-         thumbs=['blonde-face', 'freckles-target'], prompt='Put my face on this', thought='4s', lead='Done.',
+         thumbs=['blonde-face', 'brunette-target'], prompt='Put my face on this', thought='4s', lead='Done.',
          result='blonde-swap-result'),
 ]
 

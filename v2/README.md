@@ -29,9 +29,10 @@ one's left edge, so the set reads as one strip in the store gallery.
 
 `swap-any-face-blonde.png` (in every size folder) is a drop-in for Swap Any Face, on the same slice of the background,
 so it goes in screenshot 1's place, never as well. Same headline, subtitle and prompt ("Put my face on this"). On the
-left, her photo: a blonde woman of about 25 in a studio headshot (slim oval face, high cheekbones, narrow chin, clear
-skin). On the right, the photo to put it on: a woman with dirty-blonde hair and freckles in a lying-down boat selfie, arm
-behind her head, with a distinctly different, round and full face. The result is a photo of the blonde woman in that
+left, her photo: a blonde woman of about 25 with freckles in a studio headshot (a long, narrow, heart-shaped face, high
+cheekbones, pointed chin, small upturned nose, pale blue eyes, fair skin). On the right, the photo to put it on: a woman
+with dark brown hair and olive skin in a lying-down boat selfie, head tilted onto the cushion, with a plainly different
+face (wider, strong brows, dark eyes, broad nose, full lips). The result is a photo of the blonde woman in that
 scene and pose, regenerated whole rather than her face pasted onto the selfie. Screenshot 3 still animates the original
 nightclub swap, so the same-woman thread through screenshots 1 to 4 holds only with the original.
 
@@ -64,7 +65,7 @@ the first set's (the app's real dark tokens, button and card), in this layout.
   Its first frame is the face swap; the screenshot's poster is its frame at 3.2 s (`photos/dance-poster.png`).
 - `photos/`: every photo the screens use, full size: `face.png` (her headshot, uploaded on screens 1, 2 and 4),
   `swap-target.png` (the nightclub photo), `swap-result.png`, `pose-sketch.png`, `pose-result.png`,
-  `dance-poster.png` and `look-result.png`; for the alternate screenshot 1, `blonde-face.png`, `freckles-target.png` and
+  `dance-poster.png` and `look-result.png`; for the alternate screenshot 1, `blonde-face.png`, `brunette-target.png` and
   `blonde-swap-result.png`.
 - `contact.png`: all five side by side.
 - `work/`: the renderer (`build.py`), the exporter (`export.py`) and their inputs in `work/src/`.
@@ -86,9 +87,9 @@ All screenshots are RGB PNG with no alpha, as App Store Connect requires.
   `pose-sketch.png`; `look-result.png` is `face.png` with the leather jacket and red lipstick. The sketch was
   generated as a pencil mannequin drawing, then cropped to the figure and its lines thickened so it reads at
   thumbnail size.
-- Alternate screenshot 1 (`ALTS` in `build.py`): `blonde-face.png` and `freckles-target.png` generated from text
+- Alternate screenshot 1 (`ALTS` in `build.py`): `blonde-face.png` and `brunette-target.png` generated from text
   (the selfie's white tank top is part of its prompt), with face shapes written to differ; `blonde-swap-result.png` is
-  a new generation with `blonde-face.png` as the identity and `freckles-target.png` as the scene and pose, not an
+  a new generation with `blonde-face.png` as the identity and `brunette-target.png` as the scene and pose, not an
   edit of the selfie. All three with Gemini 3 Pro Image (2K, 4:5).
 - Video: Grok Imagine Video 1.5, image to video from `swap-result.png`, 1:1, 1080p (delivered at 1440x1440),
   5 s, no audio; the attached cover image was dropped and the MP4 set to fast start.
