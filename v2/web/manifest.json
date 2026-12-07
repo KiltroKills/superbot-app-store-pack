@@ -14,13 +14,11 @@
   "pose-sketch-seated",
   "cafe-pose-result",
   "yoga-still",
-  "yoga-poster",
-  "blazer-photo",
-  "purple-suit-result"
+  "yoga-poster"
  ],
  "sizes": {
-  "README.md": 13429,
-  "index.html": 23366,
+  "README.md": 14664,
+  "index.html": 23317,
   "contact.png": 2323256,
   "header/product-page-header-3840x1646.png": 3156849,
   "header/header-safe-area-check.png": 3192804,
@@ -34,7 +32,7 @@
   "iphone-6.9in-1290x2796/swap-any-face-blonde.png": 2028548,
   "iphone-6.9in-1290x2796/pose-any-photo-cafe.png": 1842867,
   "iphone-6.9in-1290x2796/animate-any-photo-yoga.png": 1416953,
-  "iphone-6.9in-1290x2796/change-any-look-purple.png": 1881411,
+  "iphone-6.9in-1290x2796/ask-anything-pixel.png": 393677,
   "iphone-6.9in-1290x2796/private-by-default-italic.png": 539679,
   "iphone-6.3in-1206x2622/swap-any-face.png": 1807368,
   "iphone-6.3in-1206x2622/pose-any-photo.png": 1930050,
@@ -44,7 +42,7 @@
   "iphone-6.3in-1206x2622/swap-any-face-blonde.png": 1948818,
   "iphone-6.3in-1206x2622/pose-any-photo-cafe.png": 1775097,
   "iphone-6.3in-1206x2622/animate-any-photo-yoga.png": 1420691,
-  "iphone-6.3in-1206x2622/change-any-look-purple.png": 1768562,
+  "iphone-6.3in-1206x2622/ask-anything-pixel.png": 464672,
   "iphone-6.3in-1206x2622/private-by-default-italic.png": 597746,
   "iphone-6.9in-1320x2868/swap-any-face.png": 2088863,
   "iphone-6.9in-1320x2868/pose-any-photo.png": 2235439,
@@ -54,7 +52,7 @@
   "iphone-6.9in-1320x2868/swap-any-face-blonde.png": 2256523,
   "iphone-6.9in-1320x2868/pose-any-photo-cafe.png": 2055499,
   "iphone-6.9in-1320x2868/animate-any-photo-yoga.png": 1636431,
-  "iphone-6.9in-1320x2868/change-any-look-purple.png": 2061371,
+  "iphone-6.9in-1320x2868/ask-anything-pixel.png": 529090,
   "iphone-6.9in-1320x2868/private-by-default-italic.png": 668031,
   "iphone-6.5in-1284x2778/swap-any-face.png": 1982658,
   "iphone-6.5in-1284x2778/pose-any-photo.png": 2121141,
@@ -64,7 +62,7 @@
   "iphone-6.5in-1284x2778/swap-any-face-blonde.png": 2135261,
   "iphone-6.5in-1284x2778/pose-any-photo-cafe.png": 1942079,
   "iphone-6.5in-1284x2778/animate-any-photo-yoga.png": 1549048,
-  "iphone-6.5in-1284x2778/change-any-look-purple.png": 1951905,
+  "iphone-6.5in-1284x2778/ask-anything-pixel.png": 491360,
   "iphone-6.5in-1284x2778/private-by-default-italic.png": 622915,
   "photos/face.png": 7002955,
   "photos/swap-target.png": 6691677,
@@ -80,8 +78,6 @@
   "photos/pose-sketch-seated.png": 841171,
   "photos/cafe-pose-result.png": 6423765,
   "photos/yoga-still.png": 5684114,
-  "photos/yoga-poster.png": 1985194,
-  "photos/blazer-photo.png": 7337350,
-  "photos/purple-suit-result.png": 6888332
+  "photos/yoga-poster.png": 1985194
  }
 }

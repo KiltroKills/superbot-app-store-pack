@@ -9,7 +9,7 @@ almost to the bottom edge, a bold lead line, the reply card running under the co
 background whose purple, pink and blue glows sit low and along the edges.
 """
 import html, json, os, subprocess, sys
-from PIL import Image
+from PIL import Image, ImageChops
 
 WORK = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(WORK)               # v2/: the published pack
@@ -33,6 +33,17 @@ PARTY = ['Keep it small and close to home, so nothing looks out of place.',
          ['Text her friend “on our way” as a signal, so everyone hides.',
           'Lights on and a big “surprise” the second she opens the door.'],
          'Want me to write the invite message?']
+
+# The answer behind the Ask Anything alternate's mosaic: unreadable on the screen, but written as superbot should answer.
+FEEL = ['Feeling nothing is often the mind’s way of coping when things have been heavy for a while. Common reasons:',
+        ['Stress or burnout that has gone on for weeks',
+         'Too little sleep, food or time outside',
+         'A loss or a change you haven’t had room to feel yet',
+         'Depression, which often shows up as numbness rather than sadness'],
+        'Small steps help: talk to someone you trust, get daylight and movement, and keep a simple routine.',
+        'If it has lasted more than two weeks, a doctor or therapist can help. If you ever feel unsafe, call or text 988 '
+        '(in the US) any time.',
+        'Do you want to talk through what’s been going on lately? I’m here to listen.']
 
 # Every person shown is AI-generated and an adult. The same woman (src/face.png) runs through screens 1 to 4.
 SCREENS = [
@@ -86,12 +97,11 @@ ALTS = [
     dict(id='animate-any-photo-yoga', slice=2, head='Animate Any Photo', italic=True,
          thumbs=['yoga-still'], prompt='Make her do downward dog', thought='4s', lead='Here’s your video.',
          result='yoga-poster', duration='0:06'),
-    # Change Any Look, alternate, kept PG: a refined man of about 28 (AI-generated, in a classic 1960s style: combed
-    # short dark hair with a side part, a navy striped blazer, white shirt and tie) in an autumn park; the result is the
-    # same photo with only his clothes changed to a purple suit and tie. No real or famous person's likeness.
-    dict(id='change-any-look-purple', slice=3, head='Change Any Look', italic=True,
-         thumbs=['blazer-photo'], prompt='Put him in a purple suit', thought='4s', lead='Done.',
-         result='purple-suit-result'),
+    # Ask Anything, alternate: "Why do I feel nothing?" and the app's answer hidden under a pixel mosaic; only the
+    # prompt and "Thought for 4s" stay readable. The answer under the mosaic (FEEL) is written to be careful and kind.
+    dict(id='ask-anything-pixel', slice=3, head='Ask Anything', italic=True, thumbs=[],
+         prompt='Why do I feel nothing?', thought='4s', lead='That flat, numb feeling is more common than you’d think.',
+         body=FEEL, pixelate=True),
     # Private by Default, alternate: the original screen 5 itself (taken from SCREENS, so the two cannot drift) in the
     # alternates' headline style and headed "Try Incognito Chats", so the alternates make a full set of five.
     dict(next(s for s in SCREENS if s['id'] == 'private-by-default'), id='private-by-default-italic', slice=4,
@@ -302,30 +312,59 @@ body {{
 '''
 
 
-def page(i, sc):
+def page(i, sc, extra=''):
     cls = 'head' + (' it' if sc.get('italic') else '') + ('' if sc.get('sub') else ' solo')
     sub = f'<div class="sub">{E(sc["sub"])}</div>' if sc.get('sub') else ''
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
-body {{ background-position: {-i * W}px 0; }}</style></head><body>
+body {{ background-position: {-i * W}px 0; }}{extra}</style></head><body>
 <div class="{cls}">{E(sc["head"])}</div>
 {sub}
 <div class="bezel">{phone(sc)}</div>
 </body></html>'''
 
 
-def render(i, sc):
-    hp = os.path.join(WORK, f'{sc["id"]}.html')
-    open(hp, 'w').write(page(i, sc))
-    d = os.path.join(OUT, 'iphone-6.9in-1290x2796')
-    os.makedirs(d, exist_ok=True)
-    out = os.path.join(d, sc['id'] + '.png')
+def shoot(i, sc, out, extra=''):
+    """Screenshot one screen's page with headless Chrome; returns it as RGB."""
+    hp = os.path.join(WORK, f'{sc["id"]}{"-mark" if extra else ""}.html')
+    open(hp, 'w').write(page(i, sc, extra))
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
                     '--allow-file-access-from-files', f'--window-size={W},{H}', '--virtual-time-budget=4000',
                     '--default-background-color=00000000', f'--screenshot={out}', 'file://' + hp],
                    check=True, capture_output=True)
     im = Image.open(out)
     assert im.size == (W, H), im.size
-    im.convert('RGB').save(out)   # App Store rejects alpha
+    return im.convert('RGB')   # App Store rejects alpha
+
+
+# Pixelated answers: the answer is rendered a second time in a marker colour; where the two renders differ is the
+# answer's text, and that box (widened to the chat column, cut off at the composer) becomes CELL-px mosaic blocks.
+MARK = '.answer, .answer * { color: #ff00ff !important; } .answer li::marker { color: #ff00ff !important; }'
+CELL = 26
+COMPOSER_TOP = PHONE_TOP + BEZEL + round((SCREEN_H - 126) * ZOOM)
+
+
+def pixelate(i, sc, im):
+    tmp = os.path.join(WORK, 'px', sc['id'] + '-mark.png')
+    os.makedirs(os.path.dirname(tmp), exist_ok=True)
+    x0, y0, x1, y1 = ImageChops.difference(im, shoot(i, sc, tmp, MARK)).getbbox()
+    screen_w = round(SCREEN_W * ZOOM)
+    left, right = (W - screen_w) // 2 + round(24 * ZOOM), (W + screen_w) // 2 - round(24 * ZOOM)
+    box = (left, y0 - CELL // 2, right, min(y1 + CELL // 2, COMPOSER_TOP))
+    region = im.crop(box)
+    w, h = region.size
+    small = region.resize((max(1, round(w / CELL)), max(1, round(h / CELL))), Image.BOX)
+    im.paste(small.resize((w, h), Image.NEAREST), box)
+    return im
+
+
+def render(i, sc):
+    d = os.path.join(OUT, 'iphone-6.9in-1290x2796')
+    os.makedirs(d, exist_ok=True)
+    out = os.path.join(d, sc['id'] + '.png')
+    im = shoot(i, sc, out)
+    if sc.get('pixelate'):
+        im = pixelate(i, sc, im)
+    im.save(out)
     return out
 
 

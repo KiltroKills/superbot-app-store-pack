@@ -74,7 +74,8 @@ Guidelines and screenshot guidance itself. It checked all five alternate screens
 sheet of the yoga video against 1.1 and 1.1.4 (objectionable and overtly sexual content), 1.2 (AI content creation,
 nonconsensual intimate imagery), 2.3, 2.3.1 and 2.3.3 (accurate metadata, screenshots show the app in use), 2.3.8
 (screenshots must suit a 4+ rating even if the app is rated higher) and 2.3.9 (rights to materials, no real person's data).
-All five passed with high confidence and nothing was flagged, so no image was changed. Its notes: the reclining boat
+All five passed with high confidence and nothing was flagged, so no image was changed. (That review covered the
+earlier purple-suit version of the 04 alternate; it has since become Ask Anything.) Its notes: the reclining boat
 selfie's fitted tank top is opaque and an ordinary vacation photo, and the small gap at the yoga top's waist in downward
 dog is incidental and not sexual. The guidelines name no clause for AI faces or likeness; every person here is AI-generated.
 
@@ -90,13 +91,14 @@ headline and subtitle.
 
 ### Alternate for screenshot 4
 
-`change-any-look-purple.png` (in every size folder) is a drop-in for Change Any Look, on screenshot 4's slice of the
-background, kept PG. His photo is a refined man of about 28 in an autumn park, in a classic 1960s style: short dark hair
-combed back with a side part, clean-shaven, a navy blazer with thin burgundy and white stripes, a white shirt and a dark
-striped tie. The prompt is "Put him in a purple suit"; the result is the same photo with only his clothes changed, to a
-royal-purple two-piece suit and a dark purple tie. He was generated from a text description of that style only: the
-film still the request pointed to was never given to the generator, and no real or famous person's face is used.
-(An earlier version of this alternate showed a young woman in a cream sweater changed to a purple outfit.)
+`ask-anything-pixel.png` (in every size folder) is a drop-in for screenshot 4, on its slice of the background, headed
+"Ask Anything". The prompt is "Why do I feel nothing?"; "Thought for 4s" stays readable and the whole answer sits under a
+pixel mosaic, in the style of a pixelated photo. The answer under the mosaic is real text written the way superbot
+should answer (`FEEL` in `build.py`): numbness is common, a few likely causes (stress or burnout, sleep, an unprocessed
+loss, depression), small steps, a doctor or therapist if it lasts more than two weeks, and 988 in the US if they ever
+feel unsafe. Check superbot answers this kind of question with the same care before using the screen (App Review 2.3).
+(Earlier versions of this alternate were Change Any Look: a woman in a sweater, then a man in a striped blazer, each
+changed into purple.)
 
 Differences from the design, on purpose: the prompts are plain text in the bubble (the design had stray quote
 marks), "Put her in a leather jacket and red lipstick" breaks after "jacket" as drawn, and the incognito screen is
@@ -131,8 +133,7 @@ the first set's (the app's real dark tokens, button and card), in this layout.
   `swap-target.png` (the nightclub photo), `swap-result.png`, `pose-sketch.png`, `pose-result.png`,
   `dance-poster.png` and `look-result.png`; for the alternate screenshot 1, `blonde-face.png`, `brunette-target.png` and
   `blonde-swap-result.png`; for the alternate screenshot 2, `cafe-face.png`, `pose-sketch-seated.png` and
-  `cafe-pose-result.png`; for the alternate screenshot 3, `yoga-still.png` and `yoga-poster.png`; for the alternate screenshot 4,
-  `blazer-photo.png` and `purple-suit-result.png`.
+  `cafe-pose-result.png`; for the alternate screenshot 3, `yoga-still.png` and `yoga-poster.png`.
 - `contact.png`: all five side by side.
 - `work/`: the renderer (`build.py`), the exporter (`export.py`) and their inputs in `work/src/`.
 
@@ -164,8 +165,9 @@ All screenshots are RGB PNG with no alpha, as App Store Connect requires.
 - Alternate screenshot 3: `yoga-still.png` generated from text (Gemini 3 Pro Image, 2K, 1:1); `video/yoga-video.mp4`
   is Grok Imagine Video 1.5, image to video from it, 1:1, 1080p (delivered at 1440x1440), 6 s, no audio, the cover
   image dropped and the MP4 set to fast start; `yoga-poster.png` is its frame at 4.8 s.
-- Alternate screenshot 4: `blazer-photo.png` generated from text, `purple-suit-result.png` an edit of it that changes
-  only the clothes. Gemini 3 Pro Image, 2K, 4:5.
+- Alternate screenshot 4: no photos. `render()` pixelates the answer: `pixelate()` renders the page again with the
+  answer's text in a marker colour, takes the box where the two renders differ, widens it to the chat column, stops it
+  at the composer, and replaces it with 26 px blocks of their average colour (`CELL`).
 - Video: Grok Imagine Video 1.5, image to video from `swap-result.png`, 1:1, 1080p (delivered at 1440x1440),
   5 s, no audio; the attached cover image was dropped and the MP4 set to fast start.
 - Everyone shown is AI-generated and an adult.
