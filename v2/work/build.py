@@ -60,6 +60,18 @@ SCREENS = [
          lead='Here’s a plan she won’t see coming.', body=PARTY, incognito=True),
 ]
 
+# Alternates: a drop-in replacement for one screen, drawn on that screen's slice of the panorama (`slice`, 0-based),
+# so it can be uploaded in that screen's place without breaking the strip. Rendered and exported with the set, never
+# in the contact sheet.
+ALTS = [
+    # Swap Any Face, alternate: a blonde woman's studio headshot (slim oval face, high cheekbones, clear skin) and a
+    # freckled dirty-blonde woman's boat selfie (a round, full face: a distinctly different build). The result is a
+    # photo regenerated whole of the blonde woman in that scene and pose, not her face pasted onto the selfie.
+    dict(id='swap-any-face-blonde', slice=0, head='Swap Any Face', sub='Two photos. One sentence.',
+         thumbs=['blonde-face', 'freckles-target'], prompt='Put my face on this', thought='4s', lead='Done.',
+         result='blonde-swap-result'),
+]
+
 # Lucide icon paths (24x24 viewBox)
 IC = {
     'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
@@ -291,3 +303,7 @@ if __name__ == '__main__':
         if only and sc['id'] not in only and str(i + 1) not in only:
             continue
         print(render(i, sc))
+    for sc in ALTS:
+        if only and sc['id'] not in only:
+            continue
+        print(render(sc['slice'], sc))

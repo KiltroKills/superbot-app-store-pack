@@ -198,7 +198,7 @@
 
   <section class="block" id="photos" aria-labelledby="h-photos">
     <h2 id="h-photos">Photos</h2>
-    <p class="lede">The uploaded photos and every result used in the screenshots, full size. Everyone shown is AI-generated and an adult; the same woman runs through screenshots 1 to 4.</p>
+    <p class="lede">The uploaded photos and every result used in the screenshots, full size. Everyone shown is AI-generated and an adult; the same woman runs through screenshots 1 to 4, and the alternate for screenshot 1 has its own two women.</p>
     <div class="photos" id="photogrid"></div>
   </section>
 
@@ -209,6 +209,7 @@
       <li><b>Order.</b> <span>Swap Any Face, Pose Any Photo, Animate Any Photo, Change Any Look, Private by Default. The first three show in search results.</span></li>
       <li><b>Real features.</b> <span>The results were generated for these screenshots, not captured from superbot. Check superbot does each one in the build you submit (a face swap from two photos, a pose from a sketch, a video from a photo, an outfit change) and answers these prompts the same way (App Review 2.3).</span></li>
       <li><b>Swap Any Face.</b> <span>Both women are AI-generated adults and the prompt says “my face”, so the screen reads as editing your own photo. Keep it that way: never a real or famous person’s face.</span></li>
+      <li><b>Alternate for 01.</b> <span>Swap Any Face (alternate) sits on the same slice of the background as 01, so upload it in 01’s place, never as well. Both its women are AI-generated adults with distinctly different faces, and its result is a photo regenerated whole, not a face pasted on. Screenshot 3 still animates the original nightclub swap.</span></li>
       <li><b>Private by Default.</b> <span>A privacy headline is a claim. superbot.gg says “private by default”; make sure the App Privacy details in App Store Connect back it up.</span></li>
       <li><b>Incognito in one tap.</b> <span>Shows the app’s Incognito Chats mode; it has to work the way the app describes it (chats not saved in your history) in the build you submit.</span></li>
       <li><b>No other apps.</b> <span>Never name ChatGPT or another app in screenshots, captions or the header (App Review 2.3.7, 2.3.10).</span></li>
@@ -221,13 +222,18 @@
 
 <script>
   // Bump V whenever renders change, so a normal reload fetches them instead of a cached copy.
-  const V = '2026-12-07a';
+  const V = '2026-12-07b';
   const SHOTS = [
     { id: 'swap-any-face', h: 'Swap Any Face', p: 'Her photo + a nightclub photo, “Put my face on this”' },
     { id: 'pose-any-photo', h: 'Pose Any Photo', p: 'Her photo + a mannequin sketch, “Pose her like this”' },
     { id: 'animate-any-photo', h: 'Animate Any Photo', p: 'The face swap, “Make her dance”, answered with a 5 s video' },
     { id: 'change-any-look', h: 'Change Any Look', p: 'Her photo, “Put her in a leather jacket and red lipstick”' },
     { id: 'private-by-default', h: 'Private by Default', p: 'Incognito Chats on, in the dark theme' },
+  ];
+  // Alternates: a drop-in for one screen (same headline, same slice of the background), shown after the set and
+  // numbered after the screen it replaces; never in the store preview strip.
+  const ALTS = [
+    { id: 'swap-any-face-blonde', of: 0, h: 'Swap Any Face', p: 'Alternate: her photo + a freckled woman’s boat selfie, “Put my face on this”' },
   ];
   const SIZES = [
     { dir: 'iphone-6.3in-1206x2622', label: '6.3"  1206 × 2622', req: true },
@@ -239,8 +245,11 @@
     'face': 'Her photo (uploaded)', 'swap-target': 'Nightclub photo (uploaded)', 'swap-result': 'Face swap',
     'pose-sketch': 'Pose sketch (uploaded)', 'pose-result': 'Posed photo', 'dance-poster': 'Dance video, poster frame',
     'look-result': 'Leather jacket and red lipstick',
+    'blonde-face': 'Alternate 01: her photo (uploaded)', 'freckles-target': 'Alternate 01: boat selfie (uploaded)',
+    'blonde-swap-result': 'Alternate 01: face swap',
   };
-  const ORDER = ['face', 'swap-target', 'swap-result', 'pose-sketch', 'pose-result', 'dance-poster', 'look-result'];
+  const ORDER = ['face', 'swap-target', 'swap-result', 'pose-sketch', 'pose-result', 'dance-poster', 'look-result',
+    'blonde-face', 'freckles-target', 'blonde-swap-result'];
   const mb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
   let sizes = {};
 
@@ -258,14 +267,17 @@
     const size = SIZES[sizeIdx];
     [...tabs.children].forEach((t, i) => { t.setAttribute('aria-selected', i === sizeIdx); t.tabIndex = i === sizeIdx ? 0 : -1; });
     grid.innerHTML = '';
-    SHOTS.forEach((s, i) => {
+    const add = (s, i, alt) => {
       const path = `${size.dir}/${s.id}.png`;
+      const n = String(i + 1).padStart(2, '0') + (alt ? ' alt' : '');
       const f = document.createElement('figure');
-      f.innerHTML = `<a href="${path}?v=${V}" target="_blank" rel="noopener"><img src="web/shot-${s.id}.jpg?v=${V}" width="645" height="1398" loading="lazy" alt="Screenshot ${i + 1}: ${s.h}"></a>
-        <div class="n">${String(i + 1).padStart(2, '0')}</div><div class="h">${s.h}</div><div class="p">${s.p}</div>
+      f.innerHTML = `<a href="${path}?v=${V}" target="_blank" rel="noopener"><img src="web/shot-${s.id}.jpg?v=${V}" width="645" height="1398" loading="lazy" alt="${alt ? 'Alternate screenshot' : 'Screenshot'} ${i + 1}: ${s.h}"></a>
+        <div class="n">${n}</div><div class="h">${s.h}</div><div class="p">${s.p}</div>
         <a class="dl" href="${path}" download>Download PNG${sizes[path] ? ' (' + mb(sizes[path]) + ')' : ''}</a>`;
       grid.appendChild(f);
-    });
+    };
+    SHOTS.forEach((s, i) => add(s, i, false));
+    ALTS.forEach((a) => add(a, a.of, true));
   }
   SIZES.forEach((s, i) => {
     const b = document.createElement('button');
