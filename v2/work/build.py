@@ -231,7 +231,7 @@ body {{
 }}
 .head {{ position: absolute; left: 0; right: 0; top: 82px; text-align: center; color: #ffffff;
   font-family: "SBDisplay"; font-weight: 700; font-size: 128px; line-height: 150px; letter-spacing: -3.6px; white-space: nowrap; }}
-.head.it {{ font-family: "SBDisplayItalic"; font-style: italic; }}
+.head.it {{ font-family: "SBDisplayItalic"; font-style: italic; font-weight: 400; letter-spacing: -2.4px; }}
 /* no subtitle: the headline sits centred in the band above the phone */
 .head.solo {{ top: 152px; }}
 .sub {{ position: absolute; left: 0; right: 0; top: 262px; text-align: center; color: rgba(236,233,245,.80);
