@@ -1,0 +1,6 @@
+# Render caches and scratch; the renderers and their inputs (work/build.py, work/export.py, work/src/) are committed.
+work/px/
+work/*.html
+__pycache__/
+# The all-in-one zip is a release asset, not tracked in git.
+/superbot-app-store-pack-v3.zip
