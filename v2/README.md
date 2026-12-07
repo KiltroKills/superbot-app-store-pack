@@ -6,7 +6,8 @@ A second App Store screenshot set, built from the user's five-panel design (head
 black at the top and lit purple, pink and blue from below), in the same pack format as the first set: a page with
 a preview of the product page, the header and its safe-area check, the screenshots in all four sizes, the video,
 the photos and a before-you-submit checklist, with download links. "Download all" gets
-`superbot-app-store-pack-v2.zip` from the `v2-pack` GitHub Release; the zip is a release asset, not in git.
+`superbot-app-store-pack-v2.zip` from the `v2-pack` GitHub Release; the zip is a release asset, not in git. It was built
+before the alternate Swap Any Face screenshot and does not include it; those files are in this repository.
 
 To view it locally, run `python3 -m http.server 8765 --bind 127.0.0.1` in the repository root and open
 http://127.0.0.1:8765/v2/.
