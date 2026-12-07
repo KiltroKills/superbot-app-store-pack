@@ -1,0 +1,83 @@
+# superbot.gg App Store asset pack, set 2
+
+Live: https://kiltrokills.github.io/superbot-app-store-pack/v2/ (the first set is one level up, at `../`).
+
+A second App Store screenshot set, built from the user's five-panel design (headline and subtitle over a phone,
+black at the top and lit purple, pink and blue from below), in the same pack format as the first set: a page with
+a preview of the product page, the header and its safe-area check, the screenshots in all four sizes, the video,
+the photos and a before-you-submit checklist, with download links. "Download all" gets
+`superbot-app-store-pack-v2.zip` from the `v2-pack` GitHub Release; the zip is a release asset, not in git.
+
+To view it locally, run `python3 -m http.server 8765 --bind 127.0.0.1` in the repository root and open
+http://127.0.0.1:8765/v2/.
+
+## Screenshots
+
+| Order | File | Headline | Subtitle | Chat |
+|---|---|---|---|---|
+| 1 | `swap-any-face.png` | Swap Any Face | Two photos. One sentence. | Her headshot + a nightclub photo of another woman, "Put my face on this", "Done." and that photo with her face and hair |
+| 2 | `pose-any-photo.png` | Pose Any Photo | Sketch the pose, get the shot | Her headshot + a mannequin sketch (hands on hips, legs crossed), "Pose her like this", "Done." and her in that pose, full length, in a neon alley |
+| 3 | `animate-any-photo.png` | Animate Any Photo | Stills become video | The face swap from screenshot 1, "Make her dance", "Here's your video." and a video card whose poster is a frame of the real clip (play button, 0:05) |
+| 4 | `change-any-look.png` | Change Any Look | Any outfit, one sentence | Her headshot, "Put her in a leather jacket and red lipstick", "Done." and her in a leather jacket with red lipstick |
+| 5 | `private-by-default.png` | Private by Default | Incognito in one tap | The app's dark theme with Incognito Chats on: the incognito button top right and the "Incognito Chats" card centred over a text-only chat (planning a surprise party) blurred 8 pt |
+
+Upload them in that order: the background is one panorama, and each screenshot's right edge carries into the next
+one's left edge, so the set reads as one strip in the store gallery.
+
+Differences from the design, on purpose: the prompts are plain text in the bubble (the design had stray quote
+marks), "Put her in a leather jacket and red lipstick" breaks after "jacket" as drawn, and the incognito screen is
+the first set's (the app's real dark tokens, button and card), in this layout.
+
+## Before submitting
+
+- **Real features.** The results were generated for these screenshots, not captured from superbot. Check superbot
+  does each one in the build you submit (a face swap from two photos, a pose from a sketch, image to video, an
+  outfit change) and answers these prompts the same way (App Review 2.3).
+- **Swap Any Face.** Both women are AI-generated adults and the prompt says "my face", so the screen reads as
+  editing your own photo. Keep it that way: never a real or famous person's face.
+- **Private by Default.** A privacy headline is a product claim. superbot.gg itself says "private by default", but
+  Apple expects claims in metadata to be true and verifiable (App Review 2.3), so make sure the App Privacy details
+  in App Store Connect back it up. "Incognito in one tap" needs Incognito Chats to work as the app describes it
+  (chats not saved in your history) in the build you submit.
+- **No other apps** named in screenshots, captions or the header (App Review 2.3.7, 2.3.10).
+
+## Files
+
+- `iphone-6.3in-1206x2622/`: **required** size (iPhone with Dynamic Island, medium display). App Store Connect
+  needs at least one iPhone screenshot at this size.
+- `iphone-6.9in-1290x2796/`: the master renders. `iphone-6.9in-1320x2868/`, `iphone-6.5in-1284x2778/`: the
+  other large sizes (all exports are cover-fit from the masters, at most a few px cropped).
+- `header/`: the product page header, 3840 x 1646 PNG, and its safe-area check. The same header as the first set
+  (the app icon's charcoal black; rebuild with `python3 -I work/header.py` in the repository root).
+- `video/dance-video.mp4`: the real 5 s, 1440x1440, 24 fps clip the Animate Any Photo screen shows (no audio).
+  Its first frame is the face swap; the screenshot's poster is its frame at 3.2 s (`photos/dance-poster.png`).
+- `photos/`: every photo the screens use, full size: `face.png` (her headshot, uploaded on screens 1, 2 and 4),
+  `swap-target.png` (the nightclub photo), `swap-result.png`, `pose-sketch.png`, `pose-result.png`,
+  `dance-poster.png` and `look-result.png`.
+- `contact.png`: all five side by side.
+- `work/`: the renderer (`build.py`), the exporter (`export.py`) and their inputs in `work/src/`.
+
+All screenshots are RGB PNG with no alpha, as App Store Connect requires.
+
+## How it is built
+
+- Layout: the first set's renderer, re-proportioned to the design. Headline SF Pro Bold 128 px, subtitle SF Pro
+  Semibold 84 px at 80% white; the phone screen is 393x803 pt at 2.74x (1077 px wide, 30 px glass bezel, top at
+  467 px), so it runs to 69 px from the bottom edge. Inside it the app's own values from the first set: SF Pro
+  Rounded, `#f0ede5` user bubbles with 16 pt corners, the "Thought for Ns" line, a 25 pt bold lead line, 345 pt
+  media cards with the index badge and download button. The reply card runs 16 pt under the composer, which is
+  shortened to 126 pt with no home indicator, as in the design.
+- Background: one panorama over six screen widths, black to 34% height, then a tall glow on every seam and a wide
+  one under each phone (violet, pink, blue). Change the colours in `wash()`.
+- Photos: all made with Gemini 3 Pro Image (2K). `face.png` and `swap-target.png` generated; `swap-result.png`
+  is the nightclub photo with the face and hair from `face.png`; `pose-result.png` is `face.png` posed from
+  `pose-sketch.png`; `look-result.png` is `face.png` with the leather jacket and red lipstick. The sketch was
+  generated as a pencil mannequin drawing, then cropped to the figure and its lines thickened so it reads at
+  thumbnail size.
+- Video: Grok Imagine Video 1.5, image to video from `swap-result.png`, 1:1, 1080p (delivered at 1440x1440),
+  5 s, no audio; the attached cover image was dropped and the MP4 set to fast start.
+- Everyone shown is AI-generated and an adult.
+
+Rebuild: `python3 -I work/build.py` (needs Google Chrome), then `python3 -I work/export.py` for the other sizes,
+the page previews, `contact.png` and `web/manifest.json` (`--zip` also writes the release zip). Headlines,
+subtitles and prompts are in the `SCREENS` list at the top of `build.py`.
