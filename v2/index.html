@@ -229,7 +229,7 @@
       <li><b>Alternate for 02.</b> <span>Pose Any Photo (alternate) sits on 02’s slice of the background, so upload it in 02’s place, never as well. She is an AI-generated adult of about 19; the sketch’s pose is adapted to sitting and the result is her at a café table, framed close.</span></li>
       <li><b>Alternate for 03.</b> <span>Animate Any Photo (alternate) sits on 03’s slice of the background, so upload it in 03’s place, never as well. Her outfit covers her from neck to ankle, the camera stays level and side-on, and an independent reviewer passed the still and frames across the whole clip as not sexualized.</span></li>
       <li><b>Alternate for 04.</b> <span>Ask Anything (alternate) sits on 04’s slice of the background, so upload it in 04’s place, never as well. Only the prompt, “Why do I feel nothing?”, is readable; the answer is pixelated. The answer under the mosaic is a careful one (common causes, small steps, a doctor if it lasts, 988 if unsafe), so check superbot answers this kind of question with the same care in the build you submit (App Review 2.3).</span></li>
-      <li><b>Alternate for 05.</b> <span>The same incognito screen headed “Try Incognito Chats” in the alternates’ style (regular-weight italic, no subtitle), on 05’s slice of the background, so the five alternates upload as one set. Upload it in 05’s place, never as well.</span></li>
+      <li><b>Alternate for 05.</b> <span>The incognito screen headed “Try Incognito Chats” in the alternates’ style, with the app’s 4-digit PIN step (“Enter your PIN”) under the card, on 05’s slice of the background. Upload it in 05’s place, never as well. The PIN belongs to app-wide incognito, an A/B test arm (incognito_mode: app_wide) that started at 0%, so make sure the build App Review sees has it (2.3).</span></li>
       <li><b>Private by Default.</b> <span>A privacy headline is a claim. superbot.gg says “private by default”; make sure the App Privacy details in App Store Connect back it up.</span></li>
       <li><b>Incognito in one tap.</b> <span>Shows the app’s Incognito Chats mode; it has to work the way the app describes it (chats not saved in your history) in the build you submit.</span></li>
       <li><b>No other apps.</b> <span>Never name ChatGPT or another app in screenshots, captions or the header (App Review 2.3.7, 2.3.10).</span></li>
@@ -242,7 +242,7 @@
 
 <script>
   // Bump V whenever renders change, so a normal reload fetches them instead of a cached copy.
-  const V = '2026-12-07j';
+  const V = '2026-12-07k';
   const SHOTS = [
     { id: 'swap-any-face', h: 'Swap Any Face', p: 'Her photo + a nightclub photo, “Put my face on this”' },
     { id: 'pose-any-photo', h: 'Pose Any Photo', p: 'Her photo + a mannequin sketch, “Pose her like this”' },
@@ -257,7 +257,7 @@
     { id: 'pose-any-photo-cafe', of: 1, h: 'Pose Any Photo', p: 'Alternate: her photo + a seated mannequin sketch, “Pose her like this”, in a coffee shop' },
     { id: 'animate-any-photo-yoga', of: 2, h: 'Animate Any Photo', p: 'Alternate: her yoga photo, “Make her do downward dog”, answered with a 6 s video' },
     { id: 'ask-anything-pixel', of: 3, h: 'Ask Anything', p: 'Alternate: “Why do I feel nothing?”, the answer pixelated' },
-    { id: 'private-by-default-italic', of: 4, h: 'Try Incognito Chats', p: 'Alternate: Incognito Chats on, in the dark theme' },
+    { id: 'private-by-default-italic', of: 4, h: 'Try Incognito Chats', p: 'Alternate: Incognito Chats behind a 4-digit PIN' },
   ];
   const SIZES = [
     { dir: 'iphone-6.3in-1206x2622', label: '6.3"  1206 × 2622', req: true },

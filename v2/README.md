@@ -63,7 +63,10 @@ at the waist shows as the top's hem lifts in downward dog).
 
 `private-by-default-italic.png` (in every size folder) is screenshot 5 itself (the dark theme with Incognito Chats on,
 the same blurred chat), headed "Try Incognito Chats" in the alternates' headline style, on screenshot 5's slice of the
-background. With it the
+background. Under the Incognito Chats card is the app's PIN step: a panel reading "Enter your PIN" (the app's own
+wording) over four digit boxes, two typed and the third active (`pin=True`). The 4-digit PIN belongs to app-wide incognito
+(superbot-mobile `experiments.ts`: `incognito_mode: 'app_wide'`, a saved chat history behind a 4-digit PIN, an A/B test
+that started at 0%), so make sure the build App Review sees has it before using this screen (App Review 2.3). With it the
 alternates make a full set of five that uploads as one strip. In `build.py` it is made from the `SCREENS` entry, so
 the two stay the same apart from the headline.
 

@@ -105,7 +105,7 @@ ALTS = [
     # Private by Default, alternate: the original screen 5 itself (taken from SCREENS, so the two cannot drift) in the
     # alternates' headline style and headed "Try Incognito Chats", so the alternates make a full set of five.
     dict(next(s for s in SCREENS if s['id'] == 'private-by-default'), id='private-by-default-italic', slice=4,
-         head='Try Incognito Chats', italic=True, sub=None),
+         head='Try Incognito Chats', italic=True, sub=None, pin=True),
 ]
 
 # Lucide icon paths (24x24 viewBox)
@@ -183,9 +183,15 @@ def phone(sc):
     over = ''
     if sc.get('incognito'):
         chat_cls += ' incog'
+        card_cls = 'incog-card pin-on' if sc.get('pin') else 'incog-card'
         over = (f'<span class="incog-btn">{svg("incog", 22, "#000000", 2)}</span>'
-                f'<div class="incog-card"><span class="ic">{svg("incog", 26, "#ececec", 2)}</span>'
+                f'<div class="{card_cls}"><span class="ic">{svg("incog", 26, "#ececec", 2)}</span>'
                 f'<span class="tx"><b>Incognito Chats</b></span></div>')
+        if sc.get('pin'):
+            # The app's PIN step for app-wide incognito ("Enter your PIN", 4 digits): two typed, the third active.
+            digits = ''.join('<span class="pin-d on"><i></i></span>' if k < 2 else
+                             f'<span class="pin-d{" cur" if k == 2 else ""}"></span>' for k in range(4))
+            over += f'<div class="pin"><div class="pin-l">Enter your PIN</div><div class="pin-row">{digits}</div></div>'
     return f'''<div class="{"screen dark" if dark else "screen"}">{status}{over}
 <div class="{chat_cls}">
   {media}
@@ -308,6 +314,17 @@ body {{
   z-index: 3; }}
 .incog-card .ic {{ flex: none; width: 52px; height: 52px; border-radius: 50%; background: #181818; box-shadow: inset 0 0 0 1px #262626;
   display: flex; align-items: center; justify-content: center; }}
+/* the PIN step under the card: card and panel centred together in the chat area */
+.incog-card.pin-on {{ top: 300px; }}
+.pin {{ position: absolute; left: 50%; top: 352px; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column;
+  align-items: center; gap: 14px; padding: 18px 22px 20px; border-radius: 16px; background: #0d0d0d;
+  box-shadow: inset 0 0 0 1px #262626, 0 14px 36px rgba(0,0,0,.6); }}
+.pin-l {{ font-size: 17px; line-height: 22px; font-weight: 500; color: #ececec; white-space: nowrap; }}
+.pin-row {{ display: flex; gap: 10px; }}
+.pin-d {{ width: 46px; height: 56px; border-radius: 12px; background: #181818; box-shadow: inset 0 0 0 1px #262626;
+  display: flex; align-items: center; justify-content: center; }}
+.pin-d.cur {{ box-shadow: inset 0 0 0 1.5px #ececec; }}
+.pin-d i {{ width: 12px; height: 12px; border-radius: 50%; background: #ececec; }}
 .incog-card b {{ font-weight: 500; font-size: 22px; line-height: 28px; letter-spacing: -.2px; color: #ececec; white-space: nowrap; }}
 '''
 
