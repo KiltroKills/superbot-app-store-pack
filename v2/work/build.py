@@ -64,31 +64,32 @@ SCREENS = [
 # so it can be uploaded in that screen's place without breaking the strip. Rendered and exported with the set, never
 # in the contact sheet.
 ALTS = [
+    # Every alternate's headline is set in SF Pro Italic with no subtitle, centred in the band above the phone.
     # The women in the 01, 02 and 03 alternates wear purple (recoloured from their first renders, nothing else changed).
     # Swap Any Face, alternate: a freckled blonde woman's studio headshot (long, narrow, heart-shaped face, pointed
     # chin, pale blue eyes, fair skin) and a brunette's boat selfie (olive skin, dark eyes, heavy brows, broad nose,
     # full lips: a plainly different face). The result is a
     # photo regenerated whole of the blonde woman in that scene and pose, not her face pasted onto the selfie.
-    dict(id='swap-any-face-blonde', slice=0, head='Swap Any Face', sub='Two photos. One sentence.',
+    dict(id='swap-any-face-blonde', slice=0, head='Swap Any Face', italic=True,
          thumbs=['blonde-face', 'brunette-target'], prompt='Put my face on this', thought='4s', lead='Done.',
          result='blonde-swap-result'),
     # Pose Any Photo, alternate: a blonde woman of about 19 (studio headshot) and a mannequin sketch of the pose adapted
     # to sitting (at a café table, legs crossed, chin on one hand, the other forearm on the table). The result is her
     # in that pose in a coffee shop, framed close (head to mid-torso), generated whole from the headshot and the sketch.
-    dict(id='pose-any-photo-cafe', slice=1, head='Pose Any Photo', sub='Sketch the pose, get the shot',
+    dict(id='pose-any-photo-cafe', slice=1, head='Pose Any Photo', italic=True,
          thumbs=['cafe-face', 'pose-sketch-seated'], thumb_edge=['pose-sketch-seated'], prompt='Pose her like this',
          thought='4s', lead='Done.', result='cafe-pose-result'),
     # Animate Any Photo, alternate: a woman in a purple yoga outfit (fitted long-sleeve top, opaque full-length plum
     # leggings) in a
     # bright studio, animated into downward dog. The card's poster is the real clip's frame at 4.8 s
     # (../video/yoga-video.mp4, 6 s). Still and clip frames were checked by an independent reviewer for sexualization.
-    dict(id='animate-any-photo-yoga', slice=2, head='Animate Any Photo', sub='Stills become video',
+    dict(id='animate-any-photo-yoga', slice=2, head='Animate Any Photo', italic=True,
          thumbs=['yoga-still'], prompt='Make her do downward dog', thought='4s', lead='Here’s your video.',
          result='yoga-poster', duration='0:06'),
     # Change Any Look, alternate, kept extremely PG: a young woman with a short brown bob in a cream cable-knit sweater
     # and jeans in an autumn park; the result is the same photo with only the outfit changed to purple (sweater and
     # trousers). Both passed an independent review as PG.
-    dict(id='change-any-look-purple', slice=3, head='Change Any Look', sub='Any outfit, one sentence',
+    dict(id='change-any-look-purple', slice=3, head='Change Any Look', italic=True,
          thumbs=['sweater-photo'], prompt='Put her in a purple outfit', thought='4s', lead='Done.',
          result='purple-look-result'),
 ]
@@ -217,6 +218,7 @@ OUTER_R = round(51 * ZOOM) + BEZEL
 CSS = f'''
 @font-face {{ font-family: "SBRounded"; src: url("file:///System/Library/Fonts/SFNSRounded.ttf"); font-weight: 100 1000; }}
 @font-face {{ font-family: "SBDisplay"; src: url("file:///System/Library/Fonts/SFNS.ttf"); font-weight: 100 1000; }}
+@font-face {{ font-family: "SBDisplayItalic"; src: url("file:///System/Library/Fonts/SFNSItalic.ttf"); font-weight: 100 1000; font-style: italic; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ width: {W}px; height: {H}px; overflow: hidden; }}
 body {{
@@ -229,6 +231,9 @@ body {{
 }}
 .head {{ position: absolute; left: 0; right: 0; top: 82px; text-align: center; color: #ffffff;
   font-family: "SBDisplay"; font-weight: 700; font-size: 128px; line-height: 150px; letter-spacing: -3.6px; white-space: nowrap; }}
+.head.it {{ font-family: "SBDisplayItalic"; font-style: italic; }}
+/* no subtitle: the headline sits centred in the band above the phone */
+.head.solo {{ top: 152px; }}
 .sub {{ position: absolute; left: 0; right: 0; top: 262px; text-align: center; color: rgba(236,233,245,.80);
   font-family: "SBDisplay"; font-weight: 600; font-size: 84px; line-height: 100px; letter-spacing: -1.8px; white-space: nowrap; }}
 .bezel {{ position: absolute; left: {(W - OUTER_W) // 2}px; top: {PHONE_TOP}px; width: {OUTER_W}px; padding: {BEZEL}px;
@@ -294,10 +299,12 @@ body {{
 
 
 def page(i, sc):
+    cls = 'head' + (' it' if sc.get('italic') else '') + ('' if sc.get('sub') else ' solo')
+    sub = f'<div class="sub">{E(sc["sub"])}</div>' if sc.get('sub') else ''
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 body {{ background-position: {-i * W}px 0; }}</style></head><body>
-<div class="head">{E(sc["head"])}</div>
-<div class="sub">{E(sc["sub"])}</div>
+<div class="{cls}">{E(sc["head"])}</div>
+{sub}
 <div class="bezel">{phone(sc)}</div>
 </body></html>'''
 

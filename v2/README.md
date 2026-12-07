@@ -65,6 +65,10 @@ The women in the alternates for screenshots 1, 2 and 3 wear purple: each photo w
 only the clothes (01: a deep purple top on her headshot, the same lavender tank on the selfie and the result; 02: a
 deep purple top on her headshot, a purple sweater in the coffee shop; 03: the purple yoga outfit above).
 
+All four alternates set the headline in italics (SF Pro Italic, same 128 px size) and drop the subtitle; the headline
+sits centred in the band above the phone (`italic=True` and no `sub` in `ALTS`). The five originals keep the upright
+headline and subtitle.
+
 ### Alternate for screenshot 4
 
 `change-any-look-purple.png` (in every size folder) is a drop-in for Change Any Look, on screenshot 4's slice of the
