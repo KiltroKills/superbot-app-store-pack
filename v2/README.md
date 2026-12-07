@@ -59,6 +59,13 @@ confidence. The outfit was first sage and black; after the change to purple the 
 still and the review run again on the new still and clip, with the same result (its one note: a small strip of skin
 at the waist shows as the top's hem lifts in downward dog).
 
+### Alternate for screenshot 5
+
+`private-by-default-italic.png` (in every size folder) is screenshot 5 itself (the dark theme with Incognito Chats on,
+the same blurred chat), in the alternates' headline style, on screenshot 5's slice of the background. With it the
+alternates make a full set of five that uploads as one strip. In `build.py` it is made from the `SCREENS` entry, so
+the two stay the same apart from the headline.
+
 ### The alternates in purple
 
 The women in the alternates for screenshots 1, 2 and 3 wear purple: each photo was recoloured by an edit that changed
