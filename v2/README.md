@@ -72,10 +72,12 @@ headline and subtitle.
 ### Alternate for screenshot 4
 
 `change-any-look-purple.png` (in every size folder) is a drop-in for Change Any Look, on screenshot 4's slice of the
-background, kept extremely PG. Her photo is a young woman with a short brown bob in a cream cable-knit sweater and jeans
-in an autumn park; the prompt is "Put her in a purple outfit"; the result is the same photo with only her outfit
-changed, to a purple cable-knit sweater and purple trousers. An independent reviewer passed both photos as PG with
-high confidence.
+background, kept PG. His photo is a refined man of about 28 in an autumn park, in a classic 1960s style: short dark hair
+combed back with a side part, clean-shaven, a navy blazer with thin burgundy and white stripes, a white shirt and a dark
+striped tie. The prompt is "Put him in a purple suit"; the result is the same photo with only his clothes changed, to a
+royal-purple two-piece suit and a dark purple tie. He was generated from a text description of that style only: the
+film still the request pointed to was never given to the generator, and no real or famous person's face is used.
+(An earlier version of this alternate showed a young woman in a cream sweater changed to a purple outfit.)
 
 Differences from the design, on purpose: the prompts are plain text in the bubble (the design had stray quote
 marks), "Put her in a leather jacket and red lipstick" breaks after "jacket" as drawn, and the incognito screen is
@@ -111,7 +113,7 @@ the first set's (the app's real dark tokens, button and card), in this layout.
   `dance-poster.png` and `look-result.png`; for the alternate screenshot 1, `blonde-face.png`, `brunette-target.png` and
   `blonde-swap-result.png`; for the alternate screenshot 2, `cafe-face.png`, `pose-sketch-seated.png` and
   `cafe-pose-result.png`; for the alternate screenshot 3, `yoga-still.png` and `yoga-poster.png`; for the alternate screenshot 4,
-  `sweater-photo.png` and `purple-look-result.png`.
+  `blazer-photo.png` and `purple-suit-result.png`.
 - `contact.png`: all five side by side.
 - `work/`: the renderer (`build.py`), the exporter (`export.py`) and their inputs in `work/src/`.
 
@@ -143,8 +145,8 @@ All screenshots are RGB PNG with no alpha, as App Store Connect requires.
 - Alternate screenshot 3: `yoga-still.png` generated from text (Gemini 3 Pro Image, 2K, 1:1); `video/yoga-video.mp4`
   is Grok Imagine Video 1.5, image to video from it, 1:1, 1080p (delivered at 1440x1440), 6 s, no audio, the cover
   image dropped and the MP4 set to fast start; `yoga-poster.png` is its frame at 4.8 s.
-- Alternate screenshot 4: `sweater-photo.png` generated from text, `purple-look-result.png` an edit of it that changes
-  only the outfit. Gemini 3 Pro Image, 2K, 4:5.
+- Alternate screenshot 4: `blazer-photo.png` generated from text, `purple-suit-result.png` an edit of it that changes
+  only the clothes. Gemini 3 Pro Image, 2K, 4:5.
 - Video: Grok Imagine Video 1.5, image to video from `swap-result.png`, 1:1, 1080p (delivered at 1440x1440),
   5 s, no audio; the attached cover image was dropped and the MP4 set to fast start.
 - Everyone shown is AI-generated and an adult.

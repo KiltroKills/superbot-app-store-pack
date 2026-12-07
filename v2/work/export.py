@@ -20,7 +20,7 @@ SIZES = {'iphone-6.3in-1206x2622': (1206, 2622), 'iphone-6.9in-1320x2868': (1320
 PHOTOS = ['face', 'swap-target', 'swap-result', 'pose-sketch', 'pose-result', 'dance-poster', 'look-result',
           'blonde-face', 'brunette-target', 'blonde-swap-result',
           'cafe-face', 'pose-sketch-seated', 'cafe-pose-result', 'yoga-still', 'yoga-poster',
-          'sweater-photo', 'purple-look-result']
+          'blazer-photo', 'purple-suit-result']
 ZIP = 'superbot-app-store-pack-v2.zip'
 
 

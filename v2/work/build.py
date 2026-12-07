@@ -86,12 +86,12 @@ ALTS = [
     dict(id='animate-any-photo-yoga', slice=2, head='Animate Any Photo', italic=True,
          thumbs=['yoga-still'], prompt='Make her do downward dog', thought='4s', lead='Here’s your video.',
          result='yoga-poster', duration='0:06'),
-    # Change Any Look, alternate, kept extremely PG: a young woman with a short brown bob in a cream cable-knit sweater
-    # and jeans in an autumn park; the result is the same photo with only the outfit changed to purple (sweater and
-    # trousers). Both passed an independent review as PG.
+    # Change Any Look, alternate, kept PG: a refined man of about 28 (AI-generated, in a classic 1960s style: combed
+    # short dark hair with a side part, a navy striped blazer, white shirt and tie) in an autumn park; the result is the
+    # same photo with only his clothes changed to a purple suit and tie. No real or famous person's likeness.
     dict(id='change-any-look-purple', slice=3, head='Change Any Look', italic=True,
-         thumbs=['sweater-photo'], prompt='Put her in a purple outfit', thought='4s', lead='Done.',
-         result='purple-look-result'),
+         thumbs=['blazer-photo'], prompt='Put him in a purple suit', thought='4s', lead='Done.',
+         result='purple-suit-result'),
 ]
 
 # Lucide icon paths (24x24 viewBox)
