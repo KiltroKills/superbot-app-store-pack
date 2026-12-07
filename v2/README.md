@@ -66,9 +66,9 @@ the same blurred chat), headed "Try Incognito Chats" in the alternates' headline
 background. Under the Incognito Chats card is the app's PIN step: a panel reading "Enter your PIN" (the app's own
 wording) over four digit boxes, two typed and the third active (`pin=True`). The 4-digit PIN belongs to app-wide incognito
 (superbot-mobile `experiments.ts`: `incognito_mode: 'app_wide'`, a saved chat history behind a 4-digit PIN, an A/B test
-that started at 0%), so make sure the build App Review sees has it before using this screen (App Review 2.3).
-`private-by-default-italic-nopin.png` is the same screen without the PIN panel (only the Incognito Chats card, which
-today's incognito already has): upload it instead when the PIN is not in the reviewed build. With it the
+that started at 0%). The owner decided on 7 December 2026 to keep the PIN: the arm goes live before submission. Before
+submitting, check the build App Review sees has the PIN, describe how to reach it in Notes for Review (2.3.1(a)), and
+make sure the privacy policy covers incognito's saved, PIN-locked chats (5.1.1(i), 5.1.2(i)). With it the
 alternates make a full set of five that uploads as one strip. In `build.py` it is made from the `SCREENS` entry, so
 the two stay the same apart from the headline.
 
@@ -100,8 +100,8 @@ test-arm status, fetched Apple's guidelines again (1.1, 1.1.4, 1.2, 1.4.1, 2.3, 
   the PIN panel taken off. (2) 5.1.1(i) and 5.1.2(i), could be questioned: superbot.gg/privacy-policy (read 7 December
   2026) does not yet describe incognito's saved, PIN-locked chat history.
 
-No image was changed on this run. Because no pixel change clears the 2.3.1(a) flag, a no-PIN copy of the screen was
-added next to the PIN version (`private-by-default-italic-nopin.png`), so either can be uploaded to match the build.
+No image was changed on this run. No pixel change clears the 2.3.1(a) flag; the owner keeps the PIN and is turning
+the arm on before submission, which clears it (a no-PIN fallback copy was made and then removed on that decision).
 
 ### The alternates in purple
 

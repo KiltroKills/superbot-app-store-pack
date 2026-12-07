@@ -106,10 +106,6 @@ ALTS = [
     # alternates' headline style and headed "Try Incognito Chats", so the alternates make a full set of five.
     dict(next(s for s in SCREENS if s['id'] == 'private-by-default'), id='private-by-default-italic', slice=4,
          head='Try Incognito Chats', italic=True, sub=None, pin=True),
-    # The same without the PIN panel: the plain Incognito Chats card today's incognito already has. Use it when the PIN
-    # (app-wide incognito, an A/B test arm) is not in the build App Review sees (Apple guideline 2.3.1(a)).
-    dict(next(s for s in SCREENS if s['id'] == 'private-by-default'), id='private-by-default-italic-nopin', slice=4,
-         head='Try Incognito Chats', italic=True, sub=None),
 ]
 
 # Lucide icon paths (24x24 viewBox)
