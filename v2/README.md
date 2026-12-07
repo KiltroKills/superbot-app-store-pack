@@ -67,6 +67,17 @@ background. With it the
 alternates make a full set of five that uploads as one strip. In `build.py` it is made from the `SCREENS` entry, so
 the two stay the same apart from the headline.
 
+### Apple guidelines review of the five alternates (7 December 2026)
+
+An independent reviewer (a fresh read-only agent with no stake in the outcome) fetched Apple's current App Review
+Guidelines and screenshot guidance itself. It checked all five alternate screenshots, every source photo and a frame
+sheet of the yoga video against 1.1 and 1.1.4 (objectionable and overtly sexual content), 1.2 (AI content creation,
+nonconsensual intimate imagery), 2.3, 2.3.1 and 2.3.3 (accurate metadata, screenshots show the app in use), 2.3.8
+(screenshots must suit a 4+ rating even if the app is rated higher) and 2.3.9 (rights to materials, no real person's data).
+All five passed with high confidence and nothing was flagged, so no image was changed. Its notes: the reclining boat
+selfie's fitted tank top is opaque and an ordinary vacation photo, and the small gap at the yoga top's waist in downward
+dog is incidental and not sexual. The guidelines name no clause for AI faces or likeness; every person here is AI-generated.
+
 ### The alternates in purple
 
 The women in the alternates for screenshots 1, 2 and 3 wear purple: each photo was recoloured by an edit that changed
