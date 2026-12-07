@@ -210,6 +210,7 @@
       <li><b>Real features.</b> <span>The results were generated for these screenshots, not captured from superbot. Check superbot does each one in the build you submit (a face swap from two photos, a pose from a sketch, a video from a photo, an outfit change) and answers these prompts the same way (App Review 2.3).</span></li>
       <li><b>Swap Any Face.</b> <span>Both women are AI-generated adults and the prompt says “my face”, so the screen reads as editing your own photo. Keep it that way: never a real or famous person’s face.</span></li>
       <li><b>Alternate for 01.</b> <span>Swap Any Face (alternate) sits on the same slice of the background as 01, so upload it in 01’s place, never as well. Both its women are AI-generated adults with distinctly different faces, and its result is a photo regenerated whole, not a face pasted on. Screenshot 3 still animates the original nightclub swap.</span></li>
+      <li><b>Alternate for 02.</b> <span>Pose Any Photo (alternate) sits on 02’s slice of the background, so upload it in 02’s place, never as well. She is an AI-generated adult of about 19; the sketch’s pose is adapted to sitting and the result is her at a café table, framed close.</span></li>
       <li><b>Private by Default.</b> <span>A privacy headline is a claim. superbot.gg says “private by default”; make sure the App Privacy details in App Store Connect back it up.</span></li>
       <li><b>Incognito in one tap.</b> <span>Shows the app’s Incognito Chats mode; it has to work the way the app describes it (chats not saved in your history) in the build you submit.</span></li>
       <li><b>No other apps.</b> <span>Never name ChatGPT or another app in screenshots, captions or the header (App Review 2.3.7, 2.3.10).</span></li>
@@ -222,7 +223,7 @@
 
 <script>
   // Bump V whenever renders change, so a normal reload fetches them instead of a cached copy.
-  const V = '2026-12-07c';
+  const V = '2026-12-07d';
   const SHOTS = [
     { id: 'swap-any-face', h: 'Swap Any Face', p: 'Her photo + a nightclub photo, “Put my face on this”' },
     { id: 'pose-any-photo', h: 'Pose Any Photo', p: 'Her photo + a mannequin sketch, “Pose her like this”' },
@@ -234,6 +235,7 @@
   // numbered after the screen it replaces; never in the store preview strip.
   const ALTS = [
     { id: 'swap-any-face-blonde', of: 0, h: 'Swap Any Face', p: 'Alternate: her photo + a brunette’s boat selfie, “Put my face on this”' },
+    { id: 'pose-any-photo-cafe', of: 1, h: 'Pose Any Photo', p: 'Alternate: her photo + a seated mannequin sketch, “Pose her like this”, in a coffee shop' },
   ];
   const SIZES = [
     { dir: 'iphone-6.3in-1206x2622', label: '6.3"  1206 × 2622', req: true },
@@ -247,9 +249,11 @@
     'look-result': 'Leather jacket and red lipstick',
     'blonde-face': 'Alternate 01: her photo (uploaded)', 'brunette-target': 'Alternate 01: boat selfie (uploaded)',
     'blonde-swap-result': 'Alternate 01: face swap',
+    'cafe-face': 'Alternate 02: her photo (uploaded)', 'pose-sketch-seated': 'Alternate 02: seated pose sketch (uploaded)',
+    'cafe-pose-result': 'Alternate 02: posed in a coffee shop',
   };
   const ORDER = ['face', 'swap-target', 'swap-result', 'pose-sketch', 'pose-result', 'dance-poster', 'look-result',
-    'blonde-face', 'brunette-target', 'blonde-swap-result'];
+    'blonde-face', 'brunette-target', 'blonde-swap-result', 'cafe-face', 'pose-sketch-seated', 'cafe-pose-result'];
   const mb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
   let sizes = {};
 

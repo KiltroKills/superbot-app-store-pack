@@ -71,6 +71,12 @@ ALTS = [
     dict(id='swap-any-face-blonde', slice=0, head='Swap Any Face', sub='Two photos. One sentence.',
          thumbs=['blonde-face', 'brunette-target'], prompt='Put my face on this', thought='4s', lead='Done.',
          result='blonde-swap-result'),
+    # Pose Any Photo, alternate: a blonde woman of about 19 (studio headshot) and a mannequin sketch of the pose adapted
+    # to sitting (at a café table, legs crossed, chin on one hand, the other forearm on the table). The result is her
+    # in that pose in a coffee shop, framed close (head to mid-torso), generated whole from the headshot and the sketch.
+    dict(id='pose-any-photo-cafe', slice=1, head='Pose Any Photo', sub='Sketch the pose, get the shot',
+         thumbs=['cafe-face', 'pose-sketch-seated'], thumb_edge=['pose-sketch-seated'], prompt='Pose her like this',
+         thought='4s', lead='Done.', result='cafe-pose-result'),
 ]
 
 # Lucide icon paths (24x24 viewBox)

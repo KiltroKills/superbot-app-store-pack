@@ -36,6 +36,14 @@ face (wider, strong brows, dark eyes, broad nose, full lips). The result is a ph
 scene and pose, regenerated whole rather than her face pasted onto the selfie. Screenshot 3 still animates the original
 nightclub swap, so the same-woman thread through screenshots 1 to 4 holds only with the original.
 
+### Alternate for screenshot 2
+
+`pose-any-photo-cafe.png` (in every size folder) is a drop-in for Pose Any Photo, on screenshot 2's slice of the
+background, so it goes in screenshot 2's place, never as well. Same headline, subtitle and prompt ("Pose her like
+this"). Her photo is a blonde woman of about 19 in a studio headshot; the sketch is the mannequin pose adapted to
+sitting (on a café chair at a small round table, legs crossed, chin resting on one hand, the other forearm on the
+table); the result is her in that pose in a sunlit coffee shop, framed close from her head to mid-torso.
+
 Differences from the design, on purpose: the prompts are plain text in the bubble (the design had stray quote
 marks), "Put her in a leather jacket and red lipstick" breaks after "jacket" as drawn, and the incognito screen is
 the first set's (the app's real dark tokens, button and card), in this layout.
@@ -66,7 +74,8 @@ the first set's (the app's real dark tokens, button and card), in this layout.
 - `photos/`: every photo the screens use, full size: `face.png` (her headshot, uploaded on screens 1, 2 and 4),
   `swap-target.png` (the nightclub photo), `swap-result.png`, `pose-sketch.png`, `pose-result.png`,
   `dance-poster.png` and `look-result.png`; for the alternate screenshot 1, `blonde-face.png`, `brunette-target.png` and
-  `blonde-swap-result.png`.
+  `blonde-swap-result.png`; for the alternate screenshot 2, `cafe-face.png`, `pose-sketch-seated.png` and
+  `cafe-pose-result.png`.
 - `contact.png`: all five side by side.
 - `work/`: the renderer (`build.py`), the exporter (`export.py`) and their inputs in `work/src/`.
 
@@ -91,6 +100,10 @@ All screenshots are RGB PNG with no alpha, as App Store Connect requires.
   (the selfie's white tank top is part of its prompt), with face shapes written to differ; `blonde-swap-result.png` is
   a new generation with `blonde-face.png` as the identity and `brunette-target.png` as the scene and pose, not an
   edit of the selfie. All three with Gemini 3 Pro Image (2K, 4:5).
+- Alternate screenshot 2: `cafe-face.png` generated from text; `pose-sketch-seated.png` generated in the style of
+  `pose-sketch.png` (given as the style reference), then cropped to the figure and its lines thickened (5 px min
+  filter) like the original; `cafe-pose-result.png` a new generation with the headshot as the identity and the sketch
+  as the pose. Gemini 3 Pro Image, 2K.
 - Video: Grok Imagine Video 1.5, image to video from `swap-result.png`, 1:1, 1080p (delivered at 1440x1440),
   5 s, no audio; the attached cover image was dropped and the MP4 set to fast start.
 - Everyone shown is AI-generated and an adult.
