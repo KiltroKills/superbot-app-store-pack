@@ -28,7 +28,7 @@ one's left edge, so the set reads as one strip in the store gallery.
 ### Alternate for screenshot 1
 
 `swap-any-face-blonde.png` (in every size folder) is a drop-in for Swap Any Face, on the same slice of the background,
-so it goes in screenshot 1's place, never as well. Same headline, subtitle and prompt ("Put my face on this"). On the
+so it goes in screenshot 1's place, never as well. Same headline (in italics, with no subtitle) and prompt ("Put my face on this"). On the
 left, her photo: a blonde woman of about 25 with freckles in a studio headshot (a long, narrow, heart-shaped face, high
 cheekbones, pointed chin, small upturned nose, pale blue eyes, fair skin). On the right, the photo to put it on: a woman
 with dark brown hair and olive skin in a lying-down boat selfie, head tilted onto the cushion, with a plainly different
@@ -39,7 +39,7 @@ nightclub swap, so the same-woman thread through screenshots 1 to 4 holds only w
 ### Alternate for screenshot 2
 
 `pose-any-photo-cafe.png` (in every size folder) is a drop-in for Pose Any Photo, on screenshot 2's slice of the
-background, so it goes in screenshot 2's place, never as well. Same headline, subtitle and prompt ("Pose her like
+background, so it goes in screenshot 2's place, never as well. Same headline (in italics, with no subtitle) and prompt ("Pose her like
 this"). Her photo is a blonde woman of about 19 in a studio headshot; the sketch is the mannequin pose adapted to
 sitting (on a café chair at a small round table, legs crossed, chin resting on one hand, the other forearm on the
 table); the result is her in that pose in a sunlit coffee shop, framed close from her head to mid-torso.
