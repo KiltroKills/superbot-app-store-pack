@@ -82,6 +82,24 @@ earlier purple-suit version of the 04 alternate; it has since become Ask Anythin
 selfie's fitted tank top is opaque and an ordinary vacation photo, and the small gap at the yoga top's waist in downward
 dog is incidental and not sexual. The guidelines name no clause for AI faces or likeness; every person here is AI-generated.
 
+### Apple guidelines review, rerun on the current five (7 December 2026)
+
+A second fresh reviewer, given the real 1290x2796 exports, the text under the Ask Anything mosaic and the PIN's
+test-arm status, fetched Apple's guidelines again (1.1, 1.1.4, 1.2, 1.4.1, 2.3, 2.3.1(a), 2.3.3, 2.3.8, 2.3.9, 5.1.1(i),
+5.1.2(i), 5.2.1, the screenshot specifications).
+
+- Swap Any Face, Pose Any Photo, Animate Any Photo: PASS, high confidence, nothing flagged.
+- Ask Anything: PASS, high confidence. The mosaic leaves no readable letters, so the image makes no health claim; the
+  hidden answer already carries the doctor reminder 1.4.1 asks for. Make sure superbot's real answer to this prompt is
+  as careful.
+- Try Incognito Chats: FLAG, medium confidence, not for what the image shows. (1) 2.3.1(a), would be rejected: the
+  4-digit PIN belongs to app-wide incognito, an A/B test arm that started at 0%, and App Review must be able to reach
+  every feature a screenshot shows. No pixel change clears this; it needs either the arm on in the reviewed build, or
+  the PIN panel taken off. (2) 5.1.1(i) and 5.1.2(i), could be questioned: superbot.gg/privacy-policy (read 7 December
+  2026) does not yet describe incognito's saved, PIN-locked chat history.
+
+No image was changed on this run: the only flag is a product and policy decision, left with the owner.
+
 ### The alternates in purple
 
 The women in the alternates for screenshots 1, 2 and 3 wear purple: each photo was recoloured by an edit that changed
