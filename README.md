@@ -13,7 +13,7 @@ before-you-submit checklist. "Download all" gets `superbot-app-store-pack.zip` f
 It is published with GitHub Pages from `main` (repository root). To view it locally, run
 `python3 -m http.server 8765 --bind 127.0.0.1` in the repository root and open http://127.0.0.1:8765/.
 
-A second set (Swap Any Face, Pose Any Photo, Animate Any Photo, Change Any Look, Private by Default), in the same
+A second set (Swap Any Face, Pose Any Photo, Animate Any Photo, Ask Anything, Try Incognito Chats), in the same
 format, is in [`v2/`](v2/README.md): http://127.0.0.1:8765/v2/ locally, https://kiltrokills.github.io/superbot-app-store-pack/v2/ live.
 A third set (Incognito Chats, Automate Your Day, Be in the Picture, Pose Your Photos, Animate Your Photos), with the
 copy, people and screens that passed a review against Apple's rules, is in [`v3/`](v3/README.md):

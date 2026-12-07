@@ -45,68 +45,43 @@ FEEL = ['Feeling nothing is often the mind’s way of coping when things have be
         '(in the US) any time.',
         'Do you want to talk through what’s been going on lately? I’m here to listen.']
 
-# Every person shown is AI-generated and an adult. The same woman (src/face.png) runs through screens 1 to 4.
+# Every person shown is AI-generated and an adult; each screen has its own. Every headline is SF Pro Italic at regular
+# weight with no subtitle, centred in the band above the phone. The women on screens 1 to 3 wear purple.
 SCREENS = [
-    # Her headshot and a nightclub photo of another woman; the result is that photo with her face and hair.
-    dict(id='swap-any-face', head='Swap Any Face', sub='Two photos. One sentence.',
-         thumbs=['face', 'swap-target'], prompt='Put my face on this', thought='4s', lead='Done.',
-         result='swap-result'),
-    # Her headshot and a mannequin sketch (white on white, so it gets a hairline edge); the result is her in
-    # that pose, full length, in a neon alley.
-    dict(id='pose-any-photo', head='Pose Any Photo', sub='Sketch the pose, get the shot',
-         thumbs=['face', 'pose-sketch'], thumb_edge=['pose-sketch'], prompt='Pose her like this', thought='4s',
-         lead='Done.', result='pose-result'),
-    # The face swap result from screen 1, animated: the card's poster is a frame of the real clip
-    # (../video/dance-video.mp4, 5 s), with the play button and its length.
-    dict(id='animate-any-photo', head='Animate Any Photo', sub='Stills become video',
-         thumbs=['swap-result'], prompt='Make her dance', thought='4s', lead='Here’s your video.',
-         result='dance-poster', duration='0:05'),
-    dict(id='change-any-look', head='Change Any Look', sub='Any outfit, one sentence',
-         thumbs=['face'], prompt='Put her in a leather jacket\nand red lipstick', thought='4s', lead='Done.',
-         result='look-result'),
-    # The app's dark theme with Incognito Chats on: the incognito button top right and the "Incognito Chats"
-    # card centred over a text-only chat blurred 8 pt (the first pack's incognito screen, in this layout).
-    dict(id='private-by-default', head='Private by Default', sub='Incognito in one tap', theme='dark', thumbs=[],
+    # A freckled blonde woman's studio headshot (long, narrow, heart-shaped face, pointed chin, pale blue eyes, fair
+    # skin) and a brunette's boat selfie (olive skin, dark eyes, heavy brows, broad nose, full lips: a plainly different
+    # face). The result is a photo regenerated whole of the blonde woman in that scene and pose, not her face pasted on.
+    dict(id='swap-any-face', head='Swap Any Face', italic=True,
+         thumbs=['blonde-face', 'brunette-target'], prompt='Put my face on this', thought='4s', lead='Done.',
+         result='blonde-swap-result'),
+    # A blonde woman of about 19 (studio headshot) and a mannequin sketch of a seated pose (at a café table, legs
+    # crossed, chin on one hand, the other forearm on the table; white on white, so it gets a hairline edge). The result
+    # is her in that pose in a coffee shop, framed close (head to mid-torso), generated whole from the two.
+    dict(id='pose-any-photo', head='Pose Any Photo', italic=True,
+         thumbs=['cafe-face', 'pose-sketch-seated'], thumb_edge=['pose-sketch-seated'], prompt='Pose her like this',
+         thought='4s', lead='Done.', result='cafe-pose-result'),
+    # A woman in a purple yoga outfit (fitted long-sleeve top, opaque full-length plum leggings) in a bright studio,
+    # animated into downward dog. The card's poster is the real clip's frame at 4.8 s (../video/yoga-video.mp4, 6 s).
+    # Still and clip frames were checked by an independent reviewer for sexualization.
+    dict(id='animate-any-photo', head='Animate Any Photo', italic=True,
+         thumbs=['yoga-still'], prompt='Make her do downward dog', thought='4s', lead='Here’s your video.',
+         result='yoga-poster', duration='0:06'),
+    # "Why do I feel nothing?" and the app's answer hidden under a pixel mosaic; only the prompt and "Thought for 4s"
+    # stay readable. The answer under the mosaic (FEEL) is written to be careful and kind.
+    dict(id='ask-anything', head='Ask Anything', italic=True, thumbs=[],
+         prompt='Why do I feel nothing?', thought='4s', lead='That flat, numb feeling is more common than you’d think.',
+         body=FEEL, pixelate=True),
+    # The app's dark theme with Incognito Chats on: the incognito button top right, the "Incognito Chats" card and the
+    # app's PIN step under it ("Enter your PIN", 4 digits, two typed), over a text-only chat blurred 8 pt.
+    dict(id='try-incognito-chats', head='Try Incognito Chats', italic=True, theme='dark', thumbs=[],
          prompt='Help me plan a surprise party for my sister', thought='4s',
-         lead='Here’s a plan she won’t see coming.', body=PARTY, incognito=True),
+         lead='Here’s a plan she won’t see coming.', body=PARTY, incognito=True, pin=True),
 ]
 
 # Alternates: a drop-in replacement for one screen, drawn on that screen's slice of the panorama (`slice`, 0-based),
 # so it can be uploaded in that screen's place without breaking the strip. Rendered and exported with the set, never
-# in the contact sheet.
-ALTS = [
-    # Every alternate's headline is set in SF Pro Italic with no subtitle, centred in the band above the phone.
-    # The women in the 01, 02 and 03 alternates wear purple (recoloured from their first renders, nothing else changed).
-    # Swap Any Face, alternate: a freckled blonde woman's studio headshot (long, narrow, heart-shaped face, pointed
-    # chin, pale blue eyes, fair skin) and a brunette's boat selfie (olive skin, dark eyes, heavy brows, broad nose,
-    # full lips: a plainly different face). The result is a
-    # photo regenerated whole of the blonde woman in that scene and pose, not her face pasted onto the selfie.
-    dict(id='swap-any-face-blonde', slice=0, head='Swap Any Face', italic=True,
-         thumbs=['blonde-face', 'brunette-target'], prompt='Put my face on this', thought='4s', lead='Done.',
-         result='blonde-swap-result'),
-    # Pose Any Photo, alternate: a blonde woman of about 19 (studio headshot) and a mannequin sketch of the pose adapted
-    # to sitting (at a café table, legs crossed, chin on one hand, the other forearm on the table). The result is her
-    # in that pose in a coffee shop, framed close (head to mid-torso), generated whole from the headshot and the sketch.
-    dict(id='pose-any-photo-cafe', slice=1, head='Pose Any Photo', italic=True,
-         thumbs=['cafe-face', 'pose-sketch-seated'], thumb_edge=['pose-sketch-seated'], prompt='Pose her like this',
-         thought='4s', lead='Done.', result='cafe-pose-result'),
-    # Animate Any Photo, alternate: a woman in a purple yoga outfit (fitted long-sleeve top, opaque full-length plum
-    # leggings) in a
-    # bright studio, animated into downward dog. The card's poster is the real clip's frame at 4.8 s
-    # (../video/yoga-video.mp4, 6 s). Still and clip frames were checked by an independent reviewer for sexualization.
-    dict(id='animate-any-photo-yoga', slice=2, head='Animate Any Photo', italic=True,
-         thumbs=['yoga-still'], prompt='Make her do downward dog', thought='4s', lead='Here’s your video.',
-         result='yoga-poster', duration='0:06'),
-    # Ask Anything, alternate: "Why do I feel nothing?" and the app's answer hidden under a pixel mosaic; only the
-    # prompt and "Thought for 4s" stay readable. The answer under the mosaic (FEEL) is written to be careful and kind.
-    dict(id='ask-anything-pixel', slice=3, head='Ask Anything', italic=True, thumbs=[],
-         prompt='Why do I feel nothing?', thought='4s', lead='That flat, numb feeling is more common than you’d think.',
-         body=FEEL, pixelate=True),
-    # Private by Default, alternate: the original screen 5 itself (taken from SCREENS, so the two cannot drift) in the
-    # alternates' headline style and headed "Try Incognito Chats", so the alternates make a full set of five.
-    dict(next(s for s in SCREENS if s['id'] == 'private-by-default'), id='private-by-default-italic', slice=4,
-         head='Try Incognito Chats', italic=True, sub=None, pin=True),
-]
+# in the contact sheet. None today: the earlier alternates became the set above.
+ALTS = []
 
 # Lucide icon paths (24x24 viewBox)
 IC = {

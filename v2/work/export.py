@@ -17,9 +17,8 @@ from build import ALTS, SCREENS  # noqa: E402
 MASTER = 'iphone-6.9in-1290x2796'
 SIZES = {'iphone-6.3in-1206x2622': (1206, 2622), 'iphone-6.9in-1320x2868': (1320, 2868),
          'iphone-6.5in-1284x2778': (1284, 2778)}
-PHOTOS = ['face', 'swap-target', 'swap-result', 'pose-sketch', 'pose-result', 'dance-poster', 'look-result',
-          'blonde-face', 'brunette-target', 'blonde-swap-result',
-          'cafe-face', 'pose-sketch-seated', 'cafe-pose-result', 'yoga-still', 'yoga-poster']
+PHOTOS = ['blonde-face', 'brunette-target', 'blonde-swap-result', 'cafe-face', 'pose-sketch-seated', 'cafe-pose-result',
+          'yoga-still', 'yoga-poster']
 ZIP = 'superbot-app-store-pack-v2.zip'
 
 
@@ -58,14 +57,11 @@ def main():
         im.resize((480, round(im.height * 480 / im.width)), Image.LANCZOS).save(
             os.path.join(web, f'photo-{p}.jpg'), quality=86)
     # the video's poster: the frame the screenshot shows, at 2x the page's 360 px column
-    Image.open(os.path.join(WORK, 'src', 'dance-poster.png')).convert('RGB').resize((720, 720), Image.LANCZOS).save(
-        os.path.join(web, 'video-poster.jpg'), quality=88)
     Image.open(os.path.join(WORK, 'src', 'yoga-poster.png')).convert('RGB').resize((720, 720), Image.LANCZOS).save(
-        os.path.join(web, 'video-poster-yoga.jpg'), quality=88)
+        os.path.join(web, 'video-poster.jpg'), quality=88)
 
     files = ['README.md', 'index.html', 'contact.png', 'header/product-page-header-3840x1646.png',
-             'header/header-safe-area-check.png', 'video/dance-video.mp4',
-             'video/yoga-video.mp4']
+             'header/header-safe-area-check.png', 'video/yoga-video.mp4']
     files += [f'{d}/{sc["id"]}.png' for d in [MASTER, *SIZES] for sc in SCREENS + ALTS]
     files += [f'photos/{p}.png' for p in PHOTOS]
     sizes = {f: os.path.getsize(os.path.join(OUT, f)) for f in files if os.path.exists(os.path.join(OUT, f))}
