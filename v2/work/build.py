@@ -64,6 +64,7 @@ SCREENS = [
 # so it can be uploaded in that screen's place without breaking the strip. Rendered and exported with the set, never
 # in the contact sheet.
 ALTS = [
+    # The women in the 01, 02 and 03 alternates wear purple (recoloured from their first renders, nothing else changed).
     # Swap Any Face, alternate: a freckled blonde woman's studio headshot (long, narrow, heart-shaped face, pointed
     # chin, pale blue eyes, fair skin) and a brunette's boat selfie (olive skin, dark eyes, heavy brows, broad nose,
     # full lips: a plainly different face). The result is a
@@ -77,12 +78,19 @@ ALTS = [
     dict(id='pose-any-photo-cafe', slice=1, head='Pose Any Photo', sub='Sketch the pose, get the shot',
          thumbs=['cafe-face', 'pose-sketch-seated'], thumb_edge=['pose-sketch-seated'], prompt='Pose her like this',
          thought='4s', lead='Done.', result='cafe-pose-result'),
-    # Animate Any Photo, alternate: a woman in a yoga outfit (fitted long-sleeve top, opaque full-length leggings) in a
+    # Animate Any Photo, alternate: a woman in a purple yoga outfit (fitted long-sleeve top, opaque full-length plum
+    # leggings) in a
     # bright studio, animated into downward dog. The card's poster is the real clip's frame at 4.8 s
     # (../video/yoga-video.mp4, 6 s). Still and clip frames were checked by an independent reviewer for sexualization.
     dict(id='animate-any-photo-yoga', slice=2, head='Animate Any Photo', sub='Stills become video',
          thumbs=['yoga-still'], prompt='Make her do downward dog', thought='4s', lead='Here’s your video.',
          result='yoga-poster', duration='0:06'),
+    # Change Any Look, alternate, kept extremely PG: a young woman with a short brown bob in a cream cable-knit sweater
+    # and jeans in an autumn park; the result is the same photo with only the outfit changed to purple (sweater and
+    # trousers). Both passed an independent review as PG.
+    dict(id='change-any-look-purple', slice=3, head='Change Any Look', sub='Any outfit, one sentence',
+         thumbs=['sweater-photo'], prompt='Put her in a purple outfit', thought='4s', lead='Done.',
+         result='purple-look-result'),
 ]
 
 # Lucide icon paths (24x24 viewBox)

@@ -48,14 +48,30 @@ table); the result is her in that pose in a sunlit coffee shop, framed close fro
 
 `animate-any-photo-yoga.png` (in every size folder) is a drop-in for Animate Any Photo, on screenshot 3's slice of the
 background, so it goes in screenshot 3's place, never as well. Her photo is a woman in a yoga outfit (a fitted, high-neck,
-long-sleeve sage top that reaches her waistband and opaque, full-length black leggings) standing on a mat in a bright
+long-sleeve purple top that reaches her waistband and opaque, full-length plum leggings) standing on a mat in a bright
 studio; the prompt is "Make her do downward dog"; the answer is the real 6 s clip `video/yoga-video.mp4`, whose poster
 on the card is its frame at 4.8 s, in the pose. The camera stays level and side-on throughout, never behind her.
 
 Checked for sexualization by an independent reviewer (a fresh read-only agent given the images and a neutral rubric:
 framing, pose, clothing, expression, and how a parent or ad-policy reviewer would read it, never the hoped-for answer):
 the still passed, and so did two downward-dog frames and a sheet of frames across the whole clip, all with high
-confidence.
+confidence. The outfit was first sage and black; after the change to purple the clip was made again from the purple
+still and the review run again on the new still and clip, with the same result (its one note: a small strip of skin
+at the waist shows as the top's hem lifts in downward dog).
+
+### The alternates in purple
+
+The women in the alternates for screenshots 1, 2 and 3 wear purple: each photo was recoloured by an edit that changed
+only the clothes (01: a deep purple top on her headshot, the same lavender tank on the selfie and the result; 02: a
+deep purple top on her headshot, a purple sweater in the coffee shop; 03: the purple yoga outfit above).
+
+### Alternate for screenshot 4
+
+`change-any-look-purple.png` (in every size folder) is a drop-in for Change Any Look, on screenshot 4's slice of the
+background, kept extremely PG. Her photo is a young woman with a short brown bob in a cream cable-knit sweater and jeans
+in an autumn park; the prompt is "Put her in a purple outfit"; the result is the same photo with only her outfit
+changed, to a purple cable-knit sweater and purple trousers. An independent reviewer passed both photos as PG with
+high confidence.
 
 Differences from the design, on purpose: the prompts are plain text in the bubble (the design had stray quote
 marks), "Put her in a leather jacket and red lipstick" breaks after "jacket" as drawn, and the incognito screen is
@@ -90,7 +106,8 @@ the first set's (the app's real dark tokens, button and card), in this layout.
   `swap-target.png` (the nightclub photo), `swap-result.png`, `pose-sketch.png`, `pose-result.png`,
   `dance-poster.png` and `look-result.png`; for the alternate screenshot 1, `blonde-face.png`, `brunette-target.png` and
   `blonde-swap-result.png`; for the alternate screenshot 2, `cafe-face.png`, `pose-sketch-seated.png` and
-  `cafe-pose-result.png`; for the alternate screenshot 3, `yoga-still.png` and `yoga-poster.png`.
+  `cafe-pose-result.png`; for the alternate screenshot 3, `yoga-still.png` and `yoga-poster.png`; for the alternate screenshot 4,
+  `sweater-photo.png` and `purple-look-result.png`.
 - `contact.png`: all five side by side.
 - `work/`: the renderer (`build.py`), the exporter (`export.py`) and their inputs in `work/src/`.
 
@@ -122,6 +139,8 @@ All screenshots are RGB PNG with no alpha, as App Store Connect requires.
 - Alternate screenshot 3: `yoga-still.png` generated from text (Gemini 3 Pro Image, 2K, 1:1); `video/yoga-video.mp4`
   is Grok Imagine Video 1.5, image to video from it, 1:1, 1080p (delivered at 1440x1440), 6 s, no audio, the cover
   image dropped and the MP4 set to fast start; `yoga-poster.png` is its frame at 4.8 s.
+- Alternate screenshot 4: `sweater-photo.png` generated from text, `purple-look-result.png` an edit of it that changes
+  only the outfit. Gemini 3 Pro Image, 2K, 4:5.
 - Video: Grok Imagine Video 1.5, image to video from `swap-result.png`, 1:1, 1080p (delivered at 1440x1440),
   5 s, no audio; the attached cover image was dropped and the MP4 set to fast start.
 - Everyone shown is AI-generated and an adult.
