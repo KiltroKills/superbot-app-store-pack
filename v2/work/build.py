@@ -93,9 +93,9 @@ ALTS = [
          thumbs=['blazer-photo'], prompt='Put him in a purple suit', thought='4s', lead='Done.',
          result='purple-suit-result'),
     # Private by Default, alternate: the original screen 5 itself (taken from SCREENS, so the two cannot drift) in the
-    # alternates' headline style, so the alternates make a full set of five.
+    # alternates' headline style and headed "Try Incognito Chats", so the alternates make a full set of five.
     dict(next(s for s in SCREENS if s['id'] == 'private-by-default'), id='private-by-default-italic', slice=4,
-         italic=True, sub=None),
+         head='Try Incognito Chats', italic=True, sub=None),
 ]
 
 # Lucide icon paths (24x24 viewBox)

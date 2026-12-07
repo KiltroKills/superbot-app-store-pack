@@ -62,7 +62,8 @@ at the waist shows as the top's hem lifts in downward dog).
 ### Alternate for screenshot 5
 
 `private-by-default-italic.png` (in every size folder) is screenshot 5 itself (the dark theme with Incognito Chats on,
-the same blurred chat), in the alternates' headline style, on screenshot 5's slice of the background. With it the
+the same blurred chat), headed "Try Incognito Chats" in the alternates' headline style, on screenshot 5's slice of the
+background. With it the
 alternates make a full set of five that uploads as one strip. In `build.py` it is made from the `SCREENS` entry, so
 the two stay the same apart from the headline.
 
