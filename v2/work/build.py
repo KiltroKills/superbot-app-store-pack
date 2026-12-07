@@ -1,10 +1,10 @@
 """Render the second superbot.gg App Store screenshot set (v2: Swap Any Face, Pose Any Photo, Animate Any
-Photo, Change Any Look, Private by Default), from the user's five-panel design.
+Photo, Ask Anything, Try Incognito Chats), in the layout of the user's five-panel design.
 
 Same method as the first pack (../work/build.py): each screen is one HTML page (1290x2796 CSS px)
 screenshotted by headless Chrome, and the phone screen is laid out in iOS points and scaled with CSS zoom, so
 the chat UI keeps the app's own values (SF Pro Rounded, #f0ede5 bubbles with 16 pt corners, the composer).
-What the design changes: a headline plus a subtitle, a larger phone (screen 393x803 pt at 2.74x) that runs
+What the design changes: an italic headline (the design had a subtitle too; this set drops it), a larger phone (screen 393x803 pt at 2.74x) that runs
 almost to the bottom edge, a bold lead line, the reply card running under the composer, and a darker
 background whose purple, pink and blue glows sit low and along the edges.
 """
