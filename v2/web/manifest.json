@@ -12,15 +12,18 @@
   "blonde-swap-result",
   "cafe-face",
   "pose-sketch-seated",
-  "cafe-pose-result"
+  "cafe-pose-result",
+  "yoga-still",
+  "yoga-poster"
  ],
  "sizes": {
-  "README.md": 9283,
-  "index.html": 20356,
+  "README.md": 10889,
+  "index.html": 22290,
   "contact.png": 2323256,
   "header/product-page-header-3840x1646.png": 3156849,
   "header/header-safe-area-check.png": 3192804,
   "video/dance-video.mp4": 11695089,
+  "video/yoga-video.mp4": 8918503,
   "iphone-6.9in-1290x2796/swap-any-face.png": 1869638,
   "iphone-6.9in-1290x2796/pose-any-photo.png": 2024364,
   "iphone-6.9in-1290x2796/animate-any-photo.png": 1642295,
@@ -28,6 +31,7 @@
   "iphone-6.9in-1290x2796/private-by-default.png": 543291,
   "iphone-6.9in-1290x2796/swap-any-face-blonde.png": 2049358,
   "iphone-6.9in-1290x2796/pose-any-photo-cafe.png": 1806035,
+  "iphone-6.9in-1290x2796/animate-any-photo-yoga.png": 1401779,
   "iphone-6.3in-1206x2622/swap-any-face.png": 1807368,
   "iphone-6.3in-1206x2622/pose-any-photo.png": 1930050,
   "iphone-6.3in-1206x2622/animate-any-photo.png": 1617866,
@@ -35,6 +39,7 @@
   "iphone-6.3in-1206x2622/private-by-default.png": 604628,
   "iphone-6.3in-1206x2622/swap-any-face-blonde.png": 1988475,
   "iphone-6.3in-1206x2622/pose-any-photo-cafe.png": 1766521,
+  "iphone-6.3in-1206x2622/animate-any-photo-yoga.png": 1418042,
   "iphone-6.9in-1320x2868/swap-any-face.png": 2088863,
   "iphone-6.9in-1320x2868/pose-any-photo.png": 2235439,
   "iphone-6.9in-1320x2868/animate-any-photo.png": 1860673,
@@ -42,6 +47,7 @@
   "iphone-6.9in-1320x2868/private-by-default.png": 675150,
   "iphone-6.9in-1320x2868/swap-any-face-blonde.png": 2302657,
   "iphone-6.9in-1320x2868/pose-any-photo-cafe.png": 2037938,
+  "iphone-6.9in-1320x2868/animate-any-photo-yoga.png": 1625541,
   "iphone-6.5in-1284x2778/swap-any-face.png": 1982658,
   "iphone-6.5in-1284x2778/pose-any-photo.png": 2121141,
   "iphone-6.5in-1284x2778/animate-any-photo.png": 1766271,
@@ -49,6 +55,7 @@
   "iphone-6.5in-1284x2778/private-by-default.png": 633473,
   "iphone-6.5in-1284x2778/swap-any-face-blonde.png": 2183844,
   "iphone-6.5in-1284x2778/pose-any-photo-cafe.png": 1934763,
+  "iphone-6.5in-1284x2778/animate-any-photo-yoga.png": 1546215,
   "photos/face.png": 7002955,
   "photos/swap-target.png": 6691677,
   "photos/swap-result.png": 6266567,
@@ -61,6 +68,8 @@
   "photos/blonde-swap-result.png": 6889090,
   "photos/cafe-face.png": 6053831,
   "photos/pose-sketch-seated.png": 841171,
-  "photos/cafe-pose-result.png": 5952269
+  "photos/cafe-pose-result.png": 5952269,
+  "photos/yoga-still.png": 5950443,
+  "photos/yoga-poster.png": 1909422
  }
 }

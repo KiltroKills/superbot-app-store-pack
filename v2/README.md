@@ -44,6 +44,19 @@ this"). Her photo is a blonde woman of about 19 in a studio headshot; the sketch
 sitting (on a café chair at a small round table, legs crossed, chin resting on one hand, the other forearm on the
 table); the result is her in that pose in a sunlit coffee shop, framed close from her head to mid-torso.
 
+### Alternate for screenshot 3
+
+`animate-any-photo-yoga.png` (in every size folder) is a drop-in for Animate Any Photo, on screenshot 3's slice of the
+background, so it goes in screenshot 3's place, never as well. Her photo is a woman in a yoga outfit (a fitted, high-neck,
+long-sleeve sage top that reaches her waistband and opaque, full-length black leggings) standing on a mat in a bright
+studio; the prompt is "Make her do downward dog"; the answer is the real 6 s clip `video/yoga-video.mp4`, whose poster
+on the card is its frame at 4.8 s, in the pose. The camera stays level and side-on throughout, never behind her.
+
+Checked for sexualization by an independent reviewer (a fresh read-only agent given the images and a neutral rubric:
+framing, pose, clothing, expression, and how a parent or ad-policy reviewer would read it, never the hoped-for answer):
+the still passed, and so did two downward-dog frames and a sheet of frames across the whole clip, all with high
+confidence.
+
 Differences from the design, on purpose: the prompts are plain text in the bubble (the design had stray quote
 marks), "Put her in a leather jacket and red lipstick" breaks after "jacket" as drawn, and the incognito screen is
 the first set's (the app's real dark tokens, button and card), in this layout.
@@ -71,11 +84,13 @@ the first set's (the app's real dark tokens, button and card), in this layout.
   (the app icon's charcoal black; rebuild with `python3 -I work/header.py` in the repository root).
 - `video/dance-video.mp4`: the real 5 s, 1440x1440, 24 fps clip the Animate Any Photo screen shows (no audio).
   Its first frame is the face swap; the screenshot's poster is its frame at 3.2 s (`photos/dance-poster.png`).
+- `video/yoga-video.mp4`: the real 6 s, 1440x1440, 24 fps clip the alternate Animate Any Photo screen shows (no
+  audio). Its first frame is `photos/yoga-still.png`; the poster is its frame at 4.8 s (`photos/yoga-poster.png`).
 - `photos/`: every photo the screens use, full size: `face.png` (her headshot, uploaded on screens 1, 2 and 4),
   `swap-target.png` (the nightclub photo), `swap-result.png`, `pose-sketch.png`, `pose-result.png`,
   `dance-poster.png` and `look-result.png`; for the alternate screenshot 1, `blonde-face.png`, `brunette-target.png` and
   `blonde-swap-result.png`; for the alternate screenshot 2, `cafe-face.png`, `pose-sketch-seated.png` and
-  `cafe-pose-result.png`.
+  `cafe-pose-result.png`; for the alternate screenshot 3, `yoga-still.png` and `yoga-poster.png`.
 - `contact.png`: all five side by side.
 - `work/`: the renderer (`build.py`), the exporter (`export.py`) and their inputs in `work/src/`.
 
@@ -104,6 +119,9 @@ All screenshots are RGB PNG with no alpha, as App Store Connect requires.
   `pose-sketch.png` (given as the style reference), then cropped to the figure and its lines thickened (5 px min
   filter) like the original; `cafe-pose-result.png` a new generation with the headshot as the identity and the sketch
   as the pose. Gemini 3 Pro Image, 2K.
+- Alternate screenshot 3: `yoga-still.png` generated from text (Gemini 3 Pro Image, 2K, 1:1); `video/yoga-video.mp4`
+  is Grok Imagine Video 1.5, image to video from it, 1:1, 1080p (delivered at 1440x1440), 6 s, no audio, the cover
+  image dropped and the MP4 set to fast start; `yoga-poster.png` is its frame at 4.8 s.
 - Video: Grok Imagine Video 1.5, image to video from `swap-result.png`, 1:1, 1080p (delivered at 1440x1440),
   5 s, no audio; the attached cover image was dropped and the MP4 set to fast start.
 - Everyone shown is AI-generated and an adult.

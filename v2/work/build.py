@@ -77,6 +77,12 @@ ALTS = [
     dict(id='pose-any-photo-cafe', slice=1, head='Pose Any Photo', sub='Sketch the pose, get the shot',
          thumbs=['cafe-face', 'pose-sketch-seated'], thumb_edge=['pose-sketch-seated'], prompt='Pose her like this',
          thought='4s', lead='Done.', result='cafe-pose-result'),
+    # Animate Any Photo, alternate: a woman in a yoga outfit (fitted long-sleeve top, opaque full-length leggings) in a
+    # bright studio, animated into downward dog. The card's poster is the real clip's frame at 4.8 s
+    # (../video/yoga-video.mp4, 6 s). Still and clip frames were checked by an independent reviewer for sexualization.
+    dict(id='animate-any-photo-yoga', slice=2, head='Animate Any Photo', sub='Stills become video',
+         thumbs=['yoga-still'], prompt='Make her do downward dog', thought='4s', lead='Here’s your video.',
+         result='yoga-poster', duration='0:06'),
 ]
 
 # Lucide icon paths (24x24 viewBox)
